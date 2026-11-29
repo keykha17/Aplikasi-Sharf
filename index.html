@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Mizan Sharaf</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Scheherazade+New:wght@400;700&family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Tata letak: kepala lapis, navigasi lengket, satu kolom lebar; tiga ubin akar sebagai ciri */
+:root{--bg:#eef0f4;--card:#eef0f4;--elev:#f7f8fa;--ink:#14171f;--mute:#525a6d;--line:rgba(20,23,31,.08);--lapis:#83590a;--on:#14120d;--soft:#e6e9ef;--gold:#c8962e;--gold-l:#e5b954;--gold-d:#9c7018;--glow:rgba(200,150,46,.28);--goldink:#14120d;--tint:rgba(200,150,46,.16);--sd:#d1d5de;--sl:#ffffff;--r0:#b3364a;--r1:#0f7a5c;--r2:#2457c5;--r3:#7a3fb0;--ok:#1a7f50;--bad:#c63535;--okink:#ffffff;--ars:1;--arf:"Amiri";color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13151a;--card:#181b22;--elev:#1f232c;--ink:#f2f4f8;--mute:#a1a9ba;--line:rgba(255,255,255,.07);--lapis:#e0b04b;--on:#14120d;--soft:#1f232c;--gold:#e0b04b;--gold-l:#f6cf74;--gold-d:#a67c22;--glow:rgba(224,176,75,.25);--goldink:#14120d;--tint:rgba(224,176,75,.16);--sd:#0b0c0f;--sl:#21252f;--r0:#ff8797;--r1:#52d3ac;--r2:#7fa8ff;--r3:#c79af2;--ok:#34c784;--bad:#ef5b5b;--okink:#08130d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13151a;--card:#181b22;--elev:#1f232c;--ink:#f2f4f8;--mute:#a1a9ba;--line:rgba(255,255,255,.07);--lapis:#e0b04b;--on:#14120d;--soft:#1f232c;--gold:#e0b04b;--gold-l:#f6cf74;--gold-d:#a67c22;--glow:rgba(224,176,75,.25);--goldink:#14120d;--tint:rgba(224,176,75,.16);--sd:#0b0c0f;--sl:#21252f;--r0:#ff8797;--r1:#52d3ac;--r2:#7fa8ff;--r3:#c79af2;--ok:#34c784;--bad:#ef5b5b;--okink:#08130d;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:15px/1.6 "Inter",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px 10px;flex-wrap:wrap}
+h1{margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-.02em}h1 span{font-family:var(--arf),serif;color:var(--lapis);margin-inline-start:8px}
+header p{margin:0;color:var(--mute);font-size:.85rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:11;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 13px}
+button:hover{border-color:var(--lapis)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.on,.btn.pri{background:var(--lapis);color:var(--on);border-color:var(--lapis)}
+nav button{white-space:nowrap;border-color:transparent;background:none;font-weight:600}nav button.on{background:var(--lapis)}
+main{padding-block:20px 60px}h2{font-size:1.25rem;margin:0 0 4px;text-wrap:balance}h3{font-size:1rem;margin:22px 0 8px}
+.ar{font-family:var(--arf),"Noto Naskh Arabic",serif;font-size:calc(1.5em*var(--ars));line-height:1.9;direction:rtl;unicode-bidi:isolate}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;max-width:100%;min-width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-block:12px}.row label{display:grid;gap:3px;font-size:.78rem;color:var(--mute);flex:1 1 180px;min-width:0}.row label>*{color:var(--ink);width:100%}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+#root,#word{font-family:var(--arf),serif;font-size:1.6rem;direction:rtl}
+#tiles{display:flex;direction:rtl;justify-content:center;gap:10px;margin-block:6px 14px}
+.tile{width:min(86px,21vw);aspect-ratio:1;display:grid;place-content:center;text-align:center;border-radius:14px;border:2px solid currentColor;background:var(--soft)}
+.tile b{font:700 2.6rem/1.2 var(--arf),serif}.tile small{font-family:var(--arf),serif;font-size:1rem;opacity:.8}
+.t0{color:var(--r0)}.t1{color:var(--r1)}.t2{color:var(--r2)}.t3{color:var(--r3)}
+.chips,.meta,.der,#favlist{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-block;background:var(--soft);border-radius:99px;padding:2px 12px;font-size:.82rem}.chip.gold{background:var(--gold);color:var(--goldink);font-weight:600}.chip .ar{font-size:1.15em}
+#keys{display:flex;flex-wrap:wrap;gap:4px;direction:rtl;margin-top:8px}#keys button{padding:2px 0;width:36px;font-family:var(--arf),serif;font-size:1.2rem}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-block:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,44%),1fr));gap:10px}
+.form{display:grid;gap:2px;text-align:center;padding:12px}.form small{color:var(--mute)}.form .ar{font-size:calc(2rem*var(--ars))}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-block:8px}
+table{border-collapse:collapse;width:100%}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+thead th{background:var(--soft);font-size:.8rem}tbody tr:last-child>*{border-bottom:0}th small,td small{display:block;color:var(--mute);font-weight:400;font-size:.74rem}
+.conj td{text-align:center;cursor:copy;white-space:nowrap}.conj thead th{text-align:center}.conj tbody th{white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}
+.note{color:var(--mute);font-size:.87rem}.warn{background:var(--soft);border:1px solid var(--r0);border-radius:10px;padding:12px}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px;margin-top:12px}
+.verb,.book{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.verb .head{display:grid;width:100%;border:0;padding:0;text-align:start;background:none}.verb .head .ar{color:var(--lapis);text-align:right}.verb small{color:var(--mute)}
+.der{margin-top:8px}.der button{font-size:.8rem;padding:2px 10px}
+.book{display:grid;gap:3px;align-content:start}.book .ar{color:var(--lapis);text-align:right;font-weight:700}.book p{margin:4px 0}.book .chip{justify-self:start}
+#mlv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:560px){#mlv{grid-template-columns:repeat(2,1fr)}}
+#mlv small{display:block;opacity:.75;font-weight:400}#mlv button{font-weight:800}
+.bar{height:8px;background:var(--soft);border-radius:9px;margin-top:12px;overflow:hidden}#prog{height:100%;background:var(--gold);width:0}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-block:10px}
+summary{cursor:pointer;padding:13px 16px;display:flex;justify-content:space-between;gap:10px;font-weight:800}summary small{display:block;font-weight:400;color:var(--mute)}summary i{color:var(--r1);font-style:normal}
+.body{padding:0 16px 16px}.body .tw{background:none}.check{display:flex;gap:8px;margin-top:12px}
+.q{font-size:1.15rem}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}.opts button{padding:12px;min-height:60px}
+.opts button.ok{border:3px solid var(--r1)}.opts button.no{border:3px solid var(--r0)}.opts button:disabled{cursor:default}
+#card{width:100%;min-height:190px;display:grid;place-content:center;gap:6px;text-align:center}#card>.ar{font-size:calc(2.6rem*var(--ars));color:var(--lapis)}
+textarea{width:100%;min-height:130px}
+#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:99px;z-index:20;max-width:90%}
+#clip{position:fixed;inset:auto 0 0;background:var(--card);border-top:2px solid var(--gold);padding:14px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:21}
+
+/* --- Responsif: HP (bawah), tablet (atas), laptop (samping) --- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,select,input:not([type=checkbox]):not([type=range]){min-height:44px}
+input,select,textarea{font-size:max(16px,1em)}
+button{touch-action:manipulation}
+td{overflow-wrap:anywhere}.conj td{overflow-wrap:normal}
+input[type=range]{accent-color:var(--lapis)}input[type=checkbox]{width:20px;height:20px;accent-color:var(--lapis);flex:none}
+nav em{font-style:normal}nav b{display:none}nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav button{display:flex;align-items:center;gap:8px}
+@media (max-width:699px){
+ nav em{display:none}nav b{display:inline;font-weight:inherit}
+ .cards td:nth-child(2):last-child::before{display:none}
+ header .wrap{flex-wrap:nowrap;padding-block:12px 8px}header p{display:none}h1{font-size:1.2rem}h1 span{display:block;margin:0;font-size:1.1rem}
+ #theme{font-size:.8rem;white-space:nowrap}
+ nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--line);border-bottom:0;background:var(--card);padding-bottom:env(safe-area-inset-bottom,0px)}
+ nav .wrap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;padding-block:4px;padding-left:max(2px,env(safe-area-inset-left,0px));padding-right:max(2px,env(safe-area-inset-right,0px));overflow:visible}
+ nav button{flex-direction:column;justify-content:center;gap:2px;padding:6px 0;min-height:54px;font-size:clamp(.55rem,2.5vw,.7rem);min-width:0}
+ main{padding-block:12px calc(96px + env(safe-area-inset-bottom,0px))}
+ .hero{padding:14px}
+ #tform .row{display:grid;grid-template-columns:minmax(0,1fr)}
+ #tform .row .btn{width:100%}
+ .row>button{flex:1 1 100%}
+ #examples,.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}#examples>*,.tabs>*{flex:none;white-space:nowrap}
+ .tabs{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5;margin-block:8px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form{padding:10px 4px;align-content:start;min-width:0}.form .ar{font-size:calc(1.65rem*var(--ars));overflow-wrap:anywhere}
+ #keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}#keys button{width:auto}
+ #mlv button{padding:8px}
+ #toast{bottom:calc(76px + env(safe-area-inset-bottom,0px));width:max-content}
+ #clip{bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+ /* tabel menjadi kartu */
+ .tw.cards{background:none;border:0;overflow:visible}
+ .cards table,.cards tbody{display:block}.cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .cards tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+ .cards tbody tr>*{border:0;min-width:0;padding:6px 10px}
+ .cards tr>:first-child{grid-column:1/-1;background:var(--soft);font-weight:700}
+ .cards td[data-l]::before{content:attr(data-l);display:block;font:600 .7rem/1.4 "Inter",system-ui,sans-serif;color:var(--mute)}
+ .cards td.wide{grid-column:1/-1}
+ .conj.t th,.conj td{white-space:normal}.cards .conj td{text-align:center}
+ .cards .conj tbody th{display:flex;justify-content:space-between;align-items:center;gap:8px;direction:rtl}.cards .conj tbody th small{direction:ltr}
+ .body{padding:0 12px 14px}summary{padding:12px}
+}
+@media (max-width:359px){nav button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.grid{grid-template-columns:minmax(0,1fr)}.tile b{font-size:2rem}}
+@media (min-width:700px) and (max-width:1099px){
+ nav .wrap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible}
+ nav button{flex-direction:column;justify-content:center;gap:3px;font-size:.76rem;padding:6px 2px}
+ #tform .row{display:grid;grid-template-columns:1fr 1fr}#tform .row>:first-child{grid-column:1/-1}
+ .conj th,.conj td{padding:8px 6px}
+}
+@media (min-width:1100px){
+ body{padding-left:230px}
+ body::before{display:none}
+ nav{position:fixed;top:0;bottom:0;left:0;width:230px;border:0;border-right:1px solid var(--line);background:var(--card);overflow-y:auto;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}
+ nav .wrap{flex-direction:column;gap:6px;padding-block:24px;overflow:visible}
+ nav button{justify-content:flex-start;width:100%}
+ .wrap{max-width:1180px}
+ .conj thead th{position:sticky;top:0}
+ .tw{max-width:100%}
+}
+@media (orientation:landscape) and (max-height:500px) and (max-width:699px){nav button{min-height:44px;flex-direction:row;justify-content:center}nav button svg{display:none}}
+@media (prefers-reduced-motion:no-preference){button{transition:background-color .15s,border-color .15s}}
+
+/* --- Gaya slate + emas timbul --- */
+body{background:var(--bg);line-height:1.55;padding-bottom:0}
+.gold-text{color:var(--lapis)}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:13;display:flex;align-items:center;justify-content:space-between;gap:8px;width:calc(100% - 24px);max-width:900px;margin:10px auto 0;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+header,.hero,.neu,.verb,.book,.lesson,.tw,.res h3,#card{box-shadow:6px 6px 14px var(--sd),-6px -6px 14px var(--sl)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand>div{min-width:0}
+.brand-icon{width:38px;height:38px;border-radius:11px;display:grid;place-content:center;background:linear-gradient(135deg,var(--gold-l),var(--gold-d));color:#12100c;box-shadow:0 3px 10px var(--glow);flex:none}
+header h1{font-size:.95rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header p{display:block;font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-right{display:flex;gap:7px;flex:none}
+button{background:var(--card);border:1px solid var(--line);border-radius:14px;font-weight:600;box-shadow:3px 3px 7px var(--sd),-3px -3px 7px var(--sl)}
+button:hover{border-color:var(--gold)}button:active{transform:scale(.97);box-shadow:inset 2px 2px 5px var(--sd),inset -2px -2px 5px var(--sl)}
+.pill-btn{width:40px;min-height:40px;padding:0;display:grid;place-content:center;border-radius:11px}
+.coin{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 11px;border-radius:12px;color:var(--lapis);font-variant-numeric:tabular-nums}.coin i{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--gold-l),var(--gold-d))}
+.btn.pri,.opts button.ok,.opts button.no{border:0}
+.btn.pri{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#14120d;font-weight:700;box-shadow:0 6px 16px var(--glow)}
+.tabs button.on,#mlv button.on{background:var(--tint);color:var(--lapis);border-color:var(--gold);box-shadow:inset 2px 2px 5px var(--sd),inset -2px -2px 5px var(--sl)}
+.tabs{padding:4px 4px 10px;gap:9px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:inset 2px 2px 5px var(--sd),inset -2px -2px 5px var(--sl)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}input[type=range],input[type=checkbox]{box-shadow:none}
+.row label{text-transform:uppercase;letter-spacing:.05em;font-weight:700;font-size:.68rem}.row label>*{text-transform:none;letter-spacing:0}
+.hero,.neu{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
+.hero-gold{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--gold),var(--line) 55%,var(--gold)) border-box}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.neu h3{margin:0 0 6px}
+.greet{margin:10px 0 12px;font-size:1.15rem}
+.inset{border-radius:14px;padding:14px;border:1px solid var(--line);box-shadow:inset 4px 4px 9px var(--sd),inset -4px -4px 9px var(--sl)}
+.cap{display:block;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.big{font-size:1.7rem;font-weight:800;color:var(--lapis);font-variant-numeric:tabular-nums}
+.tier{padding:4px 12px;border-radius:10px;font-size:.75rem;font-weight:800;background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#14120d;box-shadow:0 3px 10px var(--glow)}
+.badge,.chip{padding:3px 11px;border-radius:9px;font-size:.75rem;font-weight:700;background:var(--card);border:1px solid var(--line);color:var(--mute);box-shadow:inset 2px 2px 5px var(--sd),inset -2px -2px 5px var(--sl)}
+.chip.gold{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#14120d;box-shadow:0 2px 8px var(--glow)}
+.track,.bar{height:9px;border-radius:99px;overflow:hidden;background:var(--card);box-shadow:inset 2px 2px 5px var(--sd),inset -2px -2px 5px var(--sl);margin-top:10px}
+#tierbar,#prog{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l))}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stats div{text-align:center;padding:11px 4px;border-radius:14px;border:1px solid var(--line);box-shadow:3px 3px 7px var(--sd),-3px -3px 7px var(--sl)}.stats b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}.stats small{display:block;font-size:.62rem;font-weight:700;text-transform:uppercase;color:var(--mute);line-height:1.35}
+#wotd{text-align:center}#wotd .ar{display:block;font-size:calc(2.1rem*var(--ars));color:var(--lapis)}
+#path{display:grid;gap:10px;margin-top:10px}#path button{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:11px;text-align:start;padding:10px 12px;background:var(--elev)}
+#path i{width:32px;height:32px;border-radius:10px;display:grid;place-content:center;font-style:normal;font-weight:800;color:var(--lapis);box-shadow:inset 2px 2px 5px var(--sd),inset -2px -2px 5px var(--sl)}#path small{display:block;color:var(--mute);font-weight:500}#path .track{margin-top:5px;height:5px}#path .track span{display:block;height:100%;background:var(--gold)}
+.tile{border:1px solid var(--line);background:var(--card);border-bottom:3px solid currentColor;box-shadow:6px 6px 14px var(--sd),-6px -6px 14px var(--sl)}
+.tw{border-radius:16px;background:var(--elev)}thead th{background:var(--tint);color:var(--lapis)}.body .tw{box-shadow:none;background:var(--elev)}
+.verb,.book,.lesson{border-radius:18px;background:var(--card)}.form{background:var(--elev)}.form:hover .ar{color:var(--lapis)}
+.opts button{display:flex;align-items:center;gap:11px;text-align:start;background:var(--elev)}
+.opts button::before{counter-increment:o;content:counter(o,upper-alpha);width:27px;height:27px;border-radius:8px;border:1px solid currentColor;display:grid;place-content:center;font-size:.75rem;font-weight:800;flex:none}.opts{counter-reset:o}
+.opts button.ok{background:var(--ok);color:var(--okink)}.opts button.no{background:var(--bad);color:var(--okink)}
+.cards tr{background:var(--elev)}.cards tr>:first-child{background:var(--tint)}.tw.cards{box-shadow:none}.cards tr{box-shadow:3px 3px 7px var(--sd),-3px -3px 7px var(--sl)}
+#keys button{border-radius:9px}.res h3{box-shadow:none}
+#toast{background:var(--elev);color:var(--ink);border:1px solid var(--gold);border-radius:14px}
+/* menu mengambang */
+nav{background:var(--card);border:1px solid var(--line);box-shadow:6px 6px 14px var(--sd),-6px -6px 14px var(--sl),0 4px 18px rgba(0,0,0,.14)}
+nav button{box-shadow:none;border:1px solid transparent;color:var(--mute);background:none}
+nav button.on{background:var(--tint);color:var(--lapis);border-color:transparent;box-shadow:inset 2px 2px 5px var(--sd),inset -2px -2px 5px var(--sl)}
+@media (max-width:1099px){
+ nav{position:fixed;top:auto;left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:calc(100% - 20px);max-width:620px;border:1px solid var(--line);border-radius:18px;padding-bottom:0}
+ nav .wrap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:5px;overflow:visible}
+ nav button{flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:5px 0;min-width:0;border-radius:13px;font-size:clamp(.55rem,2.4vw,.74rem)}
+ main{padding-block:16px calc(108px + env(safe-area-inset-bottom,0px))}
+ #toast{bottom:calc(86px + env(safe-area-inset-bottom,0px));width:max-content}#clip{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:699px){.tabs{position:static;background:none}.stats{gap:8px}header p{display:block}header h1 span{display:inline}}
+@media (max-width:379px){header p{display:none}.brand-icon{display:none}.coin{padding:0 8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){
+ header{max-width:1150px;width:calc(100% - 32px)}
+ nav{top:calc(env(safe-area-inset-top,0px) + 12px);bottom:12px;left:12px;width:206px;border:1px solid var(--line);border-radius:18px;padding:0}
+ nav .wrap{padding:14px 10px;gap:8px}
+ #beranda{display:grid;grid-template-columns:1fr 1fr;column-gap:18px;align-items:start}#beranda[hidden]{display:none}#beranda .hero-gold,#beranda .stats{grid-column:1/-1}
+}
+</style>
+</head><body>
+<header><div class="brand"><span class="brand-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><div><h1>Mizan Sharaf</h1><p>Belajar sharaf Arab</p></div></div>
+<div class="header-right"><button class="coin" data-go="latihan" title="Poin latihan"><i></i><span id="coin">0</span></button><button class="pill-btn" id="theme" aria-label="Ganti terang atau gelap"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button><button class="pill-btn" data-go="atur" aria-label="Pengaturan"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div></header>
+
+<nav aria-label="Menu utama"><div class="wrap"><button data-go="beranda" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>Beranda</span></button><button data-go="tashrif" aria-label="Tashrif"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Tashrif</span></button><button data-go="analisis" aria-label="Analisis Kata"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><span>Analisis<em> Kata</em></span></button><button data-go="materi" aria-label="Materi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1v13c3-1 6-.5 8 1 2-1.5 5-2 8-1V5c-3-1-6-.5-8 1zM12 6v13"/></svg><span>Materi</span></button><button data-go="kamus" aria-label="Kamus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6a2 2 0 0 1 0-4h12M9 8h6"/></svg><span>Kamus</span></button><button data-go="latihan" aria-label="Latihan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><span>Latihan</span></button><button data-go="rujukan" aria-label="Rujukan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M10 4v16M14 5l5 15"/></svg><span>Rujukan</span></button></div></nav>
+<main class="wrap">
+<section id="beranda">
+ <div class="neu hero-gold"><div class="line"><span class="tier" id="tier"></span><span class="badge" id="acc"></span></div>
+  <h2 class="greet">Ahlan wa sahlan, <span class="gold-text">Thalibul 'Ilmi</span></h2>
+  <div class="inset"><div class="line"><div><small class="cap">Total poin latihan</small><div class="big" id="poin">0 Poin</div></div><button class="btn pri" data-go="latihan">Mulai latihan</button></div>
+  <div class="track"><div id="tierbar"></div></div><p class="note" id="tiernext"></p></div></div>
+ <div class="stats" id="stats"></div>
+ <div class="neu"><div class="line"><h3>Kata <span class="gold-text">Hari Ini</span></h3><span class="badge" id="wbina"></span></div><div id="wotd"></div></div>
+ <div class="neu"><h3>Jalur <span class="gold-text">Belajar</span></h3><div id="path"></div></div>
+</section>
+<section id="tashrif" hidden>
+ <div class="hero"><div id="tiles"></div>
+  <form id="tform"><div class="row"><label>Huruf akar (3 atau 4)<input id="root" lang="ar" autocomplete="off"></label><label>Wazan<select id="form"></select></label><label>Bab (mujarrad)<select id="bab"></select></label><button class="btn pri">Tashrifkan</button></div></form>
+  <details><summary>Papan ketik Arab</summary><div id="keys"></div></details>
+  <p class="note">Contoh:</p><div class="chips" id="examples"></div></div>
+ <div id="tout" style="margin-top:16px"></div>
+ <p class="note">Tashrif dibentuk otomatis menurut kaidah qiyas. Ketuk kata untuk menyalin. Untuk bentuk sima'i dan pengecualian, cocokkan dengan kamus atau guru.</p>
+</section>
+<section id="analisis" hidden><h2>Analisis Kata</h2><p class="note">Mencari akar, wazan, shighah, dan dhamir dari kata fi'il atau isim turunan.</p>
+ <form id="aform"><div class="row"><label>Kata Arab<input id="word" lang="ar" value="يَسْتَغْفِرُونَ"></label><button class="btn pri">Analisis</button></div></form><div id="aout"></div></section>
+<section id="materi" hidden><div id="mlv"></div><div class="bar"><div id="prog"></div></div><p class="note" id="progt"></p><div class="row"><label>Cari di semua tingkat<input id="mq" placeholder="contoh: i'lal, tashghir, masdar"></label></div><div id="mlist"></div></section>
+<section id="kamus" hidden><h2>Kamus Akar Kata</h2><p class="note"><span id="nk"></span> entri pilihan. <span id="kcount"></span> ditampilkan.</p>
+ <div class="row"><label>Cari akar atau arti<input id="kq" placeholder="قول / menulis"></label><label>Bina'<select id="kbina"><option value="">Semua</option><option value="salim">Shahih salim</option><option value="mahmuz">Mahmuz</option><option value="mudhaaf">Mudha'af</option><option value="mitsal">Mitsal</option><option value="ajwaf">Ajwaf</option><option value="naqish">Naqish</option><option value="maqrun">Lafif maqrun</option><option value="mafruq">Lafif mafruq</option></select></label><label>Bab<select id="kbab"><option value="">Semua</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+ <h3>Tersimpan</h3><div id="favlist"></div>
+ <details class="lesson"><summary>Tambah akar sendiri</summary><div class="body"><form id="add"><div class="row"><label>Akar<input id="ar" lang="ar" required></label><label>Bab<select id="ab"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label><label>Arti<input id="am"></label><label>Masdar (opsional)<input id="as" lang="ar"></label><button class="btn pri">Tambahkan</button></div></form></div></details>
+ <div class="cols" id="klist"></div></section>
+<section id="latihan" hidden><h2>Latihan</h2><div class="row"><label>Tingkat<select id="qlv"><option value="0">Mubtadi' (salim)</option><option value="1">Mutawassith</option><option value="2">Mutaqaddim (semua bina' & mazid)</option><option value="3">Mutakhassis (acak penuh)</option></select></label><label>Jenis soal<select id="qtype"><option value="acak">Campuran</option><option value="dhamir">Tebak dhamir</option><option value="tashrif">Pilih tashrif</option><option value="shighah">Tebak shighah</option><option value="bina">Tebak bina'</option><option value="wazan">Tebak bab / wazan</option><option value="akar">Cari akar kata</option></select></label><button id="qnew">Ganti soal</button></div>
+ <div class="hero" id="quiz"></div><p class="note"><span id="qs"></span> <button id="qreset">Nolkan skor</button></p>
+ <h3>Kartu hafalan</h3><button id="card"></button><p><button id="cnext">Kartu lain</button></p></section>
+<section id="rujukan" hidden><h2>Pustaka Rujukan</h2><p class="note">Daftar bacaan bertingkat. Isi aplikasi adalah ringkasan susunan sendiri, bukan kutipan atau terjemahan kitab. Periksa nisbah penulis dan tahun pada edisi cetak.</p><div class="row"><label>Golongan<select id="rlv"><option value="">Semua</option><option>Dasar</option><option>Menengah</option><option>Lanjut</option><option>Induk</option><option>Modern</option><option>Kamus</option></select></label></div><div class="cols" id="rlist"></div></section>
+<section id="atur" hidden><h2>Pengaturan</h2><div class="row"><label>Ukuran huruf Arab<input type="range" id="size" min="0.8" max="1.8" step="0.1"></label><label>Jenis huruf Arab<select id="font"><option>Amiri</option><option>Noto Naskh Arabic</option><option>Scheherazade New</option></select></label></div><label class="check"><input type="checkbox" id="harakat"> Tampilkan harakat pada tashrif (matikan untuk berlatih membaca gundul)</label>
+ <h3>Catatan belajar</h3><textarea id="notes" placeholder="Tulis catatan di sini"></textarea>
+ <h3>Cadangan data</h3><p class="note">Catatan, akar tambahan, favorit, dan progres tersimpan di perangkat ini. Salin teks cadangan untuk memindahkannya.</p><textarea id="io" aria-label="Teks cadangan"></textarea><p><button id="exp">Cadangkan</button> <button id="imp">Pulihkan dari teks</button></p></section>
+</main>
+<div id="toast" role="status" hidden></div>
+<div id="clip" hidden><p>Salin teks berikut secara manual.</p><textarea id="cliptext" aria-label="Teks untuk disalin"></textarea><button id="clipx">Tutup</button></div>
+<script>
+const S=(()=>{
+const a='َ',u='ُ',i='ِ',o='ْ',X='~',SH='ّ',an='ً',un='ٌ',inn='ٍ';
+const V={a,u,i};
+const BAB=[null,{p:'a',m:'u',n:'نَصَرَ يَنْصُرُ'},{p:'a',m:'i',n:'ضَرَبَ يَضْرِبُ'},{p:'a',m:'a',n:'فَتَحَ يَفْتَحُ'},{p:'i',m:'a',n:'عَلِمَ يَعْلَمُ'},{p:'u',m:'u',n:'حَسُنَ يَحْسُنُ'},{p:'i',m:'i',n:'حَسِبَ يَحْسِبُ'}];
+/* templat: [madhi, mudhari', madhi majhul, mudhari' majhul] */
+const F={
+ II:['1َ2~َ3','1َ2~ِ3','1ُ2~ِ3','1َ2~َ3'], III:['1َا2َ3','1َا2ِ3','1ُو2ِ3','1َا2َ3'],
+ IV:['ءَ1ْ2َ3','1ْ2ِ3','ءُ1ْ2ِ3','1ْ2َ3'], V:['تَ1َ2~َ3','تَ1َ2~َ3','تُ1ُ2~ِ3','تَ1َ2~َ3'],
+ VI:['تَ1َا2َ3','تَ1َا2َ3','تُ1ُو2ِ3','تَ1َا2َ3'], VII:['اِنْ1َ2َ3','نْ1َ2ِ3','اُنْ1ُ2ِ3','نْ1َ2َ3'],
+ VIII:['اِ1ْتَ2َ3','1ْتَ2ِ3','اُ1ْتُ2ِ3','1ْتَ2َ3'], IX:['اِ1ْ2َ3','1ْ2َ3',null,null],
+ X:['اِسْتَ1ْ2َ3','سْتَ1ْ2ِ3','اُسْتُ1ْ2ِ3','سْتَ1ْ2َ3'], XII:['اِ1ْ2َوْ2َ3','1ْ2َوْ2ِ3',null,null],
+ R1:['1َ2ْ3َ4','1َ2ْ3ِ4','1ُ2ْ3ِ4','1َ2ْ3َ4'], R2:['تَ1َ2ْ3َ4','تَ1َ2ْ3َ4','تُ1ُ2ْ3ِ4','تَ1َ2ْ3َ4'],
+ R3:['اِ1ْ2َنْ3َ4','1ْ2َنْ3ِ4',null,null], R4:['اِ1ْ2َ3َ4','1ْ2َ3ِ4',null,null]};
+const INFO={
+ I:{w:'فَعَلَ',n:'Tsulatsi Mujarrad',f:'Makna dasar kata kerja. Babnya diketahui lewat sima\'i (kamus).'},
+ II:{w:'فَعَّلَ',n:'Taf\'il',f:'Ta\'diyah (menjadikan transitif), taktsir (banyak/berulang), nisbah.'},
+ III:{w:'فَاعَلَ',n:'Mufa\'alah',f:'Musyarakah (saling antara dua pihak), mutaba\'ah (berkesinambungan).'},
+ IV:{w:'أَفْعَلَ',n:'If\'al',f:'Ta\'diyah, masuk pada waktu/tempat, menjadi memiliki sesuatu.'},
+ V:{w:'تَفَعَّلَ',n:'Tafa\'ul',f:'Muthawa\'ah wazan II, takalluf (berusaha), bertahap.'},
+ VI:{w:'تَفَاعَلَ',n:'Tafa\'ul ma\'al alif',f:'Saling melakukan, pura-pura, terjadi berangsur.'},
+ VII:{w:'اِنْفَعَلَ',n:'Infi\'al',f:'Muthawa\'ah wazan I. Selalu lazim (intransitif).'},
+ VIII:{w:'اِفْتَعَلَ',n:'Ifti\'al',f:'Muthawa\'ah, ittikhadz (menjadikan untuk diri), bersungguh-sungguh.'},
+ IX:{w:'اِفْعَلَّ',n:'If\'ilal',f:'Khusus warna dan cacat fisik. Lazim.'},
+ X:{w:'اِسْتَفْعَلَ',n:'Istif\'al',f:'Meminta (thalab), menganggap, berubah menjadi.'},
+ XII:{w:'اِفْعَوْعَلَ',n:'If\'i\'al',f:'Mubalaghah (sangat). Lazim pada umumnya.'},
+ R1:{w:'فَعْلَلَ',n:'Ruba\'i Mujarrad',f:'Banyak untuk tiruan bunyi dan naht (singkatan kalimat).',q:1},
+ R2:{w:'تَفَعْلَلَ',n:'Ruba\'i Mazid 1 huruf',f:'Muthawa\'ah wazan fa\'lala.',q:1},
+ R3:{w:'اِفْعَنْلَلَ',n:'Ruba\'i Mazid 2 huruf (a)',f:'Muthawa\'ah. Lazim.',q:1},
+ R4:{w:'اِفْعَلَلَّ',n:'Ruba\'i Mazid 2 huruf (b)',f:'Mubalaghah. Lazim.',q:1}};
+const PR=['هُوَ','هُمَا','هُمْ','هِيَ','هُمَا','هُنَّ','أَنْتَ','أَنْتُمَا','أَنْتُمْ','أَنْتِ','أَنْتُمَا','أَنْتُنَّ','أَنَا','نَحْنُ'];
+const PRID=['dia (lk)','mereka berdua (lk)','mereka (lk)','dia (pr)','mereka berdua (pr)','mereka (pr)','kamu (lk)','kalian berdua (lk)','kalian (lk)','kamu (pr)','kalian berdua (pr)','kalian (pr)','saya','kami/kita'];
+const PSUF=['َ','َا','ُوا','َتْ','َتَا','ْنَ','ْتَ','ْتُمَا','ْتُمْ','ْتِ','ْتُمَا','ْتُنَّ','ْتُ','ْنَا'];
+const MP=['ي','ي','ي','ت','ت','ي','ت','ت','ت','ت','ت','ت','ء','ن'];
+const MT=['0','aa','uu','0','aa','na','0','aa','uu','ii','aa','na','0','0'];
+function norm(r){return [...r.replace(/[ً-ْـ\s\-]/g,'')].map(c=>'أإؤئآ'.includes(c)?'ء':c==='ى'?'ي':c)}
+const weak=c=>c==='و'||c==='ي';
+function bina(r){
+ if(r.length===4) return {k:'ruba',id:'Ruba\'i',ar:'رُبَاعِيّ'};
+ const [f,e,l]=r;
+ if(weak(f)&&weak(l)) return {k:'mafruq',id:'Lafif Mafruq',ar:'لَفِيف مَفْرُوق'};
+ if(weak(e)&&weak(l)) return {k:'maqrun',id:'Lafif Maqrun',ar:'لَفِيف مَقْرُون'};
+ if(weak(l)) return {k:'naqish',id:'Naqish',ar:'نَاقِص'};
+ if(weak(e)) return {k:'ajwaf',id:'Ajwaf',ar:'أَجْوَف'};
+ if(weak(f)) return {k:'mitsal',id:'Mitsal',ar:'مِثَال'};
+ if(e===l) return {k:'mudhaaf',id:'Mudha\'af',ar:'مُضَاعَف'};
+ if(r.includes('ء')) return {k:'mahmuz',id:'Mahmuz '+(f==='ء'?'Fa\'':e==='ء'?'\'Ain':'Lam'),ar:'مَهْمُوز'};
+ return {k:'salim',id:'Shahih Salim',ar:'صَحِيح سَالِم'};
+}
+/* ejaan: i'lal ringan, idgham, dan penulisan hamzah */
+function fin(s){
+ s=s.replace(/ِوْ/g,'ِي').replace(/ُيْ/g,'ُو').replace(/ُوْ/g,'ُو').replace(/([تن])ْ\1([َُِ])/g,'$1~$2').replace(/~/g,SH);
+ const U=[];for(const c of s){if(/[ً-ْ]/.test(c)&&U.length)U[U.length-1].m+=c;else U.push({c,m:''})}
+ const vw=m=>/[ٍِ]/.test(m)?'i':/[ٌُ]/.test(m)?'u':/[ًَ]/.test(m)?'a':'';
+ for(let k=0;k<U.length;k++){const h=U[k];if(h.c!=='ء')continue;
+  const p=U[k-1],n=U[k+1],v=vw(h.m);
+  if(!p||p.c===' '){
+   if(n&&n.c==='ء'&&n.m.includes(o)){if(v==='a'){h.c='آ';h.m='';U.splice(k+1,1)}else{h.c=v==='i'?'إ':'أ';n.c=v==='i'?'ي':'و';n.m=''}continue}
+   if(v==='a'&&n&&n.c==='ا'&&!n.m){h.c='آ';h.m='';U.splice(k+1,1);continue}
+   h.c=v==='i'?'إ':'أ';continue}
+  const longA=p.c==='ا'&&!p.m,longU=p.c==='و'&&!p.m,longI=p.c==='ي'&&(!p.m||p.m===o);
+  if(!n){const pv=vw(p.m);h.c=(longA||longU||longI)?'ء':pv==='a'?'أ':pv==='i'?'ئ':pv==='u'?'ؤ':'ء';continue}
+  if(longI)h.c='ئ';
+  else if(longA)h.c=v==='i'?'ئ':v==='u'?'ؤ':'ء';
+  else if(longU)h.c=v==='i'?'ئ':'ء';
+  else{const pv=vw(p.m);h.c=(v==='i'||pv==='i')?'ئ':(v==='u'||pv==='u')?'ؤ':(v==='a'||pv==='a')?'أ':'ء'}
+  if(h.c==='أ'&&v==='a'&&n.c==='ا'&&!n.m&&!h.m.includes(SH)){h.c='آ';h.m='';U.splice(k+1,1)}
+ }
+ return U.map(x=>x.c+x.m).join('');
+}
+const dropV=s=>s.replace(/[َُِْ]$/,'');
+function cluster(t,f){
+ let c=null;
+ if('صض'.includes(f))c=f+'ْط';else if(f==='ظ')c='ظْط';else if('طدذثت'.includes(f))c=f+'~';else if(f==='ز')c='زْد';else if(weak(f))c='ت~';
+ return c?t.replace('1ْت',c):t;
+}
+function build(root,form,bab){
+ const r=norm(root);const q=!!INFO[form].q;
+ if(r.length!==(q?4:3)) throw new Error(q?'Wazan ruba\'i memerlukan 4 huruf akar, contoh: دحرج':'Wazan ini memerlukan 3 huruf akar, contoh: كتب');
+ if(r.some(c=>!/[ء-ي]/.test(c)||c==='ا'||c==='ة')) throw new Error('Gunakan huruf akar asli. Alif bukan huruf asal; tulis و atau ي (contoh: قول, بيع).');
+ const B=BAB[bab||1],bn=bina(r),[f,e,l]=r,key=r.join('');
+ const one=form==='I';
+ const T=one?['1َ2'+V[B.p]+'3','1ْ2'+V[B.m]+'3','1ُ2ِ3','1ْ2َ3']:F[form].slice();
+ if(form==='VIII') T.forEach((t,k)=>{if(t)T[k]=cluster(t,key==='ءخذ'?'ت':f)});
+ const sub=t=>{if(form==='VIII'&&key==='ءخذ')t=t.replace(/ء/g,'ت');return t.replace(/[1-4]/g,d=>(form==='VIII'&&key==='ءخذ'&&d==='1')?'ت':r[d-1])};
+ const naq=!q&&weak(l);
+ const hol=!q&&!naq&&weak(e)&&['I','IV','VII','VIII','X'].includes(form);
+ const dbl=(!q&&!naq&&e===l&&['I','III','IV','VI','VII','VIII','X'].includes(form))||form==='IX'||form==='R4';
+ if((form==='IX'||form==='XII')&&(naq||(form==='IX'&&e===l))) throw new Error('Wazan ini tidak lazim untuk bina\' akar tersebut.');
+ const dropW=one&&f==='و'&&!weak(e)&&(B.m==='i'||bab===3||key==='وسع');
+ const pref=k=>(k===3||['II','III','IV','R1'].includes(form))?u:a;
+ /* t: 0 madhi, 1 mudhari, 2 madhi majhul, 3 mudhari majhul */
+ function stems(t){
+  let tp=T[t];if(!tp)return null;
+  if(t===1&&dropW)tp=tp.replace('1ْ','');
+  if(naq){
+   let x=sub(dropV(tp.slice(0,-1)));
+   const lv=tp.slice(-2,-1);
+   const ty=t===2?'i':lv===i?'i':lv===u?'u':'a';
+   if(key==='رءي'&&(form==='IV'||(one&&t%2===1))) x=x.replace('رْء','ر');
+   return {x,ty,alif:t===0&&one&&l==='و'&&ty==='a'};
+  }
+  if(hol){
+   const pre=dropV(sub(tp.slice(0,tp.indexOf('2'))));const L=r[2];
+   let lv,sv;
+   if(t===0){lv='a';sv=one?((bab===1||bab===5)?'u':'i'):'a'}
+   else if(t===2){lv=sv='i'}
+   else if(t===3){lv=sv='a'}
+   else{lv=sv=one?B.m:(form==='IV'||form==='X')?'i':'a'}
+   const long=pre+V[lv]+{a:'ا',i:'ي',u:'و'}[lv]+L;
+   return {long,short:pre+V[sv]+L};
+  }
+  if(dbl){
+   if(form==='IX'||form==='R4'){const lst=q?'4':'3';const head=tp.slice(0,-1);
+    const long=sub(tp)+X;
+    const short=sub(q?head.replace(/3[َِ]$/,'3ْ')+lst+(t===0?a:i)+lst : head+lst+(t===0?a:i)+lst);
+    return {long,short}}
+   const k=tp.indexOf('2');let pre=tp.slice(0,k);const x=tp.slice(k+1,-1);
+   if(pre.endsWith(o))pre=pre.slice(0,-1)+x;
+   return {long:sub(pre+'2')+X,short:sub(tp)};
+  }
+  const s=sub(tp);return {long:s,short:s};
+ }
+ const ST=[0,1,2,3].map(stems);
+ function past(t){const s=ST[t];if(!s)return null;
+  return PR.map((_,n)=>{
+   let w;
+   if(naq){const {x,ty,alif}=s;
+    if(ty==='a'){const g=l==='و'&&(form==='I')?'و':'ي';
+     w=n===0?x+a+(alif?'ا':'ى'):n===1?x+a+g+a+'ا':n===2?x+a+'و'+o+'ا':n===3?x+a+'تْ':n===4?x+a+'تَا':x+a+g+PSUF[n]}
+    else if(ty==='i'){const base=x+i+'ي';
+     w=n===2?x+u+'وا':n<5?base+PSUF[n]:base+PSUF[n].slice(1)}
+    else{const base=x+u+'و';w=n===2?x+u+'وا':n<5?base+PSUF[n]:base+PSUF[n].slice(1)}
+   }else w=(n<5?s.long:s.short)+PSUF[n];
+   return fin(w)});
+ }
+ /* mood: r marfu, n manshub, j majzum, e taukid tsaqilah, k khafifah */
+ function bare(t,n,md){
+  const s=ST[t],ty=MT[n];
+  if(naq){const x=s.x,v=s.ty;
+   if(v==='a'){
+    const m={r:{'0':'َى',aa:'َيَانِ',uu:'َوْنَ',ii:'َيْنَ',na:'َيْنَ'},n:{'0':'َى',aa:'َيَا',uu:'َوْا',ii:'َيْ',na:'َيْنَ'},j:{'0':'َ',aa:'َيَا',uu:'َوْا',ii:'َيْ',na:'َيْنَ'},e:{'0':'َيَنَّ',aa:'َيَانِّ',uu:'َوُنَّ',ii:'َيِنَّ',na:'َيْنَانِّ'},k:{'0':'َيَنْ',uu:'َوُنْ',ii:'َيِنْ'}}[md][ty];
+    return m==null?null:x+m}
+   const U=v==='u',g=U?'ُو':'ِي',w=U?'و':'ي',h=V[v];
+   const m={r:{'0':g,aa:h+w+'َانِ',uu:'ُونَ',ii:'ِينَ',na:g+'نَ'},n:{'0':h+w+a,aa:h+w+'َا',uu:'ُوا',ii:'ِي',na:g+'نَ'},j:{'0':h,aa:h+w+'َا',uu:'ُوا',ii:'ِي',na:g+'نَ'},e:{'0':h+w+'َنَّ',aa:h+w+'َانِّ',uu:'ُنَّ',ii:'ِنَّ',na:g+'نَانِّ'},k:{'0':h+w+'َنْ',uu:'ُنْ',ii:'ِنْ'}}[md][ty];
+   return m==null?null:x+m}
+  const L=s.long,Sh=s.short;
+  if(ty==='na') return md==='k'?null:Sh+(md==='e'?'ْنَانِّ':'ْنَ');
+  if(ty==='0'){ if(md==='j') return dbl?L+a:Sh+o; return L+{r:u,n:a,e:'َنَّ',k:'َنْ'}[md] }
+  const m={aa:{r:'َانِ',n:'َا',j:'َا',e:'َانِّ'},uu:{r:'ُونَ',n:'ُوا',j:'ُوا',e:'ُنَّ',k:'ُنْ'},ii:{r:'ِينَ',n:'ِي',j:'ِي',e:'ِنَّ',k:'ِنْ'}}[ty][md];
+  return m==null?null:L+m;
+ }
+ function present(t,md){if(!ST[t])return null;return PR.map((_,n)=>{const b=bare(t,n,md);return b==null?'—':fin(MP[n]+pref(t)+b)})}
+ function amr(md){return [6,7,8,9,10,11].map(n=>{
+  const b=bare(1,n,md==='r'?'j':md);if(b==null)return '—';
+  let w=b;
+  if(form==='IV') w='ءَ'+b;
+  else if(b[1]===o){ if(one&&(key==='ءخذ'||key==='ءكل'||key==='ءمر')) w=b.slice(2); else w='ا'+(one&&B.m==='u'?u:i)+b }
+  return fin(w)})}
+ const pas=!(['VII','IX','XII','R3','R4'].includes(form)||(one&&bab===5));
+ const P={madhi:past(0),mudhari:present(1,'r'),manshub:present(1,'n'),majzum:present(1,'j'),amr:amr('j'),tsaqilah:present(1,'e'),khafifah:present(1,'k'),amrT:amr('e'),
+  mmadhi:pas?past(2):null,mmudhari:pas?present(3,'r'):null,mmajzum:pas?present(3,'j'):null};
+ /* ---- isim musytaq ---- */
+ const stemOf=t=>naq?ST[t].x:ST[t].long;
+ const kas=s=>['V','VI','R2'].includes(form)?s.replace(/َ(?=[^َُِْ~]~?[^َُِْ~]?$)/,i):s;
+ let fail,maf,masdar,zm;const last=l;
+ const R=s=>fin(sub(s));
+ if(one){
+  fail=naq?R('1َا2ٍ'):(hol&&l==='ء')?fin(f+'َاءٍ'):dbl?R('1َا2~ٌ'):hol?fin(f+'َاءِ'+l+un):R('1َا2ِ3ٌ');
+  if(naq) maf=(l==='و'&&bab!==4)?R('مَ1ْ2ُو~ٌ'):fin('مَ'+f+o+e+'ِي~ٌ');
+  else if(hol) maf=fin('مَ'+f+(e==='و'?'ُو':'ِي')+l+un);
+  else maf=R('مَ1ْ2ُو3ٌ');
+  const kz=(B.m==='i'&&!naq)||(f==='و'&&!naq&&!dbl&&!hol);
+  if(naq) zm=R('مَ1ْ2ًى');
+  else if(hol) zm=fin('مَ'+f+(B.m==='i'?'ِي':'َا')+l+un);
+  else if(dbl) zm=fin(('مَ'+f+(kz?i:a))+e+X+un);
+  else zm=R(kz?'مَ1ْ2ِ3ٌ':'مَ1ْ2َ3ٌ');
+  masdar=null;
+ }else{
+  const m1=ST[1],m3=ST[3];
+  if(naq){fail=fin('مُ'+m1.x+inn);maf=m3?fin('مُ'+m3.x+'ًى'):null}
+  else if(hol||dbl){fail=fin('مُ'+((form==='IX'||form==='R4')?m1.long:m1.long)+un);maf=m3?fin('مُ'+m3.long+un):null}
+  else{fail=fin('مُ'+kas(m1.long)+un);maf=m3?fin('مُ'+m3.long+un):null}
+  if(!pas)maf=null; zm=maf;
+  const MS={II:'تَ1ْ2ِي3ٌ',III:'مُ1َا2َ3َةٌ',IV:'ءِ1ْ2َا3ٌ',V:'تَ1َ2~ُ3ٌ',VI:'تَ1َا2ُ3ٌ',VII:'اِنْ1ِ2َا3ٌ',VIII:'اِ1ْتِ2َا3ٌ',IX:'اِ1ْ2ِ3َا3ٌ',X:'اِسْتِ1ْ2َا3ٌ',XII:'اِ1ْ2ِي2َا3ٌ',R1:'1َ2ْ3َ4َةٌ',R2:'تَ1َ2ْ3ُ4ٌ',R3:'اِ1ْ2ِنْ3َا4ٌ',R4:'اِ1ْ2ِ3ْ4َا4ٌ'};
+  let t=MS[form];if(form==='VIII')t=cluster(t,key==='ءخذ'?'ت':f);
+  if(naq){
+   if(form==='II')t='تَ1ْ2ِيَةٌ';else if(form==='III')t='مُ1َا2َاةٌ';else if(form==='V')t='تَ1َ2~ٍ';else if(form==='VI')t='تَ1َا2ٍ';
+   else t=t.replace(/3ٌ$/,'ءٌ');
+  }
+  if(hol&&(form==='IV'||form==='X'))t=(form==='IV'?'ءِ':'اِسْتِ')+'1َا3َةٌ';
+  if(hol&&(form==='VII'||form==='VIII'))t=t.replace('2','ي');
+  if(dbl&&form==='III')t='مُ1َا2~َةٌ';
+  if(dbl&&form==='VI')t='تَ1َا2~ٌ';
+  masdar=(key==='رءي'&&form==='IV')?'إِرَاءَةٌ':R(t);
+ }
+ const extra=[];
+ if(one&&(bn.k==='salim'||bn.k==='mahmuz')){
+  extra.push(['Isim alat',R('مِ1ْ2َ3ٌ')+'، '+R('مِ1ْ2َا3ٌ')+'، '+R('مِ1ْ2َ3َةٌ'),'sama\'i: tidak semua wazan dipakai']);
+  extra.push(['Isim tafdhil',R('ءَ1ْ2َ3ُ')+' — '+R('1ُ2ْ3َى'),'mudzakkar — muannats']);
+  extra.push(['Shighah mubalaghah',R('1َ2~َا3ٌ')+'، '+R('1َ2ُو3ٌ')+'، '+R('1َ2ِي3ٌ'),'sama\'i']);
+  extra.push(['Masdar marrah / hai\'ah',R('1َ2ْ3َةٌ')+' — '+R('1ِ2ْ3َةٌ'),'sekali — cara']);
+ }
+ /* tashrif isim */
+ function decl(w){if(!w)return null;
+  if(w.endsWith(inn)){const s=w.slice(0,-1).replace(/ِ$/,'');return [w,s+'ِيَانِ',s+'ُونَ',s+'ِيَةٌ',s+'ِيَتَانِ',s+'ِيَاتٌ'].map(x=>x.normalize())}
+  if(w.endsWith('ًى')){const s=w.slice(0,-2).replace(/َ$/,'');return [w,s+'َيَانِ',s+'َوْنَ',s+'َاةٌ',s+'َاتَانِ',s+'َيَاتٌ']}
+  const s=w.replace(/ٌ$/,'');return [w,s+'َانِ',s+'ُونَ',s+'َةٌ',s+'َتَانِ',s+'َاتٌ']}
+ const nafy=P.majzum.map(x=>'لَا '+x);
+ return {root:r,key,form,bab,bina:bn,P,fail,maf,masdar,zm,extra,decl,pas,
+  nahi:[6,7,8,9,10,11].map(n=>nafy[n])};
+}
+return {build,bina,norm,BAB,INFO,PR,PRID};
+})();
+
+
+/* akar|bab|arti|masdar tsulatsi|turunan */
+const KAMUS=`كتب|1|menulis|كِتَابَة|III=surat-menyurat;VI=saling berkirim surat;VIII=mendaftar;X=meminta menulis;IV=mendiktekan
+نصر|1|menolong|نَصْر|III=membela;VIII=menang;X=meminta tolong;VI=saling menolong
+دخل|1|masuk|دُخُول|IV=memasukkan;III=mencampuri;VI=saling bercampur
+خرج|1|keluar|خُرُوج|IV=mengeluarkan;II=meluluskan;V=lulus;X=mengeluarkan (menggali)
+طلب|1|mencari, meminta|طَلَب|III=menuntut;V=membutuhkan
+نظر|1|melihat|نَظَر|III=berdebat;VIII=menunggu
+ترك|1|meninggalkan|تَرْك|
+سكت|1|diam|سُكُوت|IV=mendiamkan
+سكن|1|tinggal, tenang|سُكُون|IV=menempatkan
+قتل|1|membunuh|قَتْل|III=memerangi;VI=saling berperang
+عبد|1|menyembah|عِبَادَة|V=beribadah dengan tekun
+شكر|1|bersyukur|شُكْر|
+ذكر|1|mengingat, menyebut|ذِكْر|II=mengingatkan;V=teringat;III=mengulang pelajaran
+حضر|1|hadir|حُضُور|IV=menghadirkan;III=memberi ceramah
+درس|1|belajar|دَرْس|II=mengajar;III=mengkaji bersama;VI=mengkaji bersama-sama
+بلغ|1|sampai|بُلُوغ|II=menyampaikan;IV=memberitahukan;III=berlebih-lebihan
+صدق|1|jujur, benar|صِدْق|II=membenarkan;V=bersedekah
+خلق|1|menciptakan|خَلْق|V=berakhlak
+سجد|1|bersujud|سُجُود|
+رزق|1|memberi rezeki|رِزْق|
+سلم|4|selamat|سَلَامَة|II=memberi salam;IV=masuk Islam;V=menerima;X=berserah diri
+كفر|1|ingkar|كُفْر|II=mengafirkan
+حكم|1|memutuskan hukum|حُكْم|II=mengangkat hakim;IV=mengokohkan;V=menguasai
+ضرب|2|memukul, membuat (perumpamaan)|ضَرْب|III=berbagi hasil usaha;VIII=bergoncang
+جلس|2|duduk|جُلُوس|IV=mendudukkan;III=menemani duduk
+رجع|2|kembali|رُجُوع|III=meninjau ulang;VI=mundur
+نزل|2|turun|نُزُول|II=menurunkan bertahap;IV=menurunkan
+غفر|2|mengampuni|مَغْفِرَة|X=memohon ampun
+صبر|2|bersabar|صَبْر|VIII=bersabar sungguh-sungguh
+كسر|2|memecahkan|كَسْر|II=memecah-mecah;V=pecah berkeping;VII=pecah
+غسل|2|membasuh|غَسْل|VIII=mandi
+حمل|2|membawa|حَمْل|II=membebani;V=menanggung;VIII=mengandung kemungkinan
+عرف|2|mengenal|مَعْرِفَة|II=memperkenalkan;VI=saling mengenal;VIII=mengakui
+ملك|2|memiliki|مِلْك|II=memberikan kepemilikan;V=menguasai
+صرف|2|memalingkan|صَرْف|II=menashrif;V=bertindak;VII=pergi
+كشف|2|menyingkap|كَشْف|VII=tersingkap;VIII=menemukan
+فتح|3|membuka|فَتْح|VII=terbuka;VIII=membuka (memulai);II=membuka lebar
+ذهب|3|pergi|ذَهَاب|IV=menghilangkan
+قرء|3|membaca|قِرَاءَة|IV=membacakan;X=meneliti
+قطع|3|memotong|قَطْع|II=memotong-motong;VII=terputus;III=memboikot
+جمع|3|mengumpulkan|جَمْع|VIII=berkumpul;IV=bersepakat;III=menggauli
+رفع|3|mengangkat|رَفْع|VIII=naik
+منع|3|mencegah|مَنْع|VIII=menahan diri
+سءل|3|bertanya|سُؤَال|VI=saling bertanya
+بدء|3|memulai|بَدْء|VIII=memulai
+نفع|3|bermanfaat|نَفْع|VIII=mengambil manfaat
+شرح|3|menjelaskan, melapangkan|شَرْح|VII=lapang
+علم|4|mengetahui|عِلْم|II=mengajar;IV=memberitahu;V=belajar;X=mencari informasi
+فهم|4|memahami|فَهْم|II=memahamkan;VI=saling memahami;X=bertanya agar paham
+سمع|4|mendengar|سَمَاع|IV=memperdengarkan;VIII=menyimak
+عمل|4|beramal, bekerja|عَمَل|III=bermuamalah;X=menggunakan
+حفظ|4|menjaga, menghafal|حِفْظ|III=memelihara;II=membuat hafal
+شرب|4|minum|شُرْب|II=memberi minum;V=meresap
+لعب|4|bermain|لَعِب|III=bermain bersama
+ضحك|4|tertawa|ضَحِك|IV=membuat tertawa
+فرح|4|gembira|فَرَح|II=menggembirakan
+حمد|4|memuji|حَمْد|
+شهد|4|menyaksikan|شُهُود|III=menyaksikan;X=mati syahid
+رحم|4|menyayangi|رَحْمَة|VI=saling menyayangi
+لبس|4|memakai|لُبْس|IV=memakaikan
+ركب|4|menaiki|رُكُوب|II=menyusun;V=tersusun
+حسن|5|baik, bagus|حُسْن|II=memperbagus;IV=berbuat baik;X=menganggap baik
+كرم|5|mulia|كَرَم|IV=memuliakan;II=menghormati
+كبر|5|besar|كِبَر|II=bertakbir;V=sombong;X=menyombongkan diri
+بعد|5|jauh|بُعْد|IV=menjauhkan;VIII=menjauh
+قرب|5|dekat|قُرْب|II=mendekatkan;VIII=mendekat;V=mendekatkan diri
+شرف|5|mulia, terhormat|شَرَف|II=memuliakan;IV=mengawasi
+كثر|5|banyak|كَثْرَة|IV=memperbanyak
+حسب|6|mengira|حِسْبَان|III=menghisab
+ورث|6|mewarisi|وِرَاثَة|II=mewariskan
+قول|1|berkata|قَوْل|III=berunding;VI=saling berbincang
+قوم|1|berdiri|قِيَام|IV=mendirikan;X=lurus, istiqamah;III=melawan
+صوم|1|berpuasa|صِيَام|
+توب|1|bertobat|تَوْبَة|
+عود|1|kembali|عَوْد|IV=mengulangi;II=membiasakan;V=terbiasa
+طوف|1|berkeliling|طَوَاف|
+زور|1|mengunjungi|زِيَارَة|VI=saling berkunjung
+فوز|1|menang, beruntung|فَوْز|
+كون|1|ada, terjadi|كَوْن|II=membentuk;V=terbentuk
+ذوق|1|merasakan|ذَوْق|IV=membuat merasakan
+دور|1|berputar|دَوَرَان|IV=mengelola;X=melingkar
+بيع|2|menjual|بَيْع|III=membaiat;VIII=membeli
+سير|2|berjalan|سَيْر|II=menjalankan
+زيد|2|bertambah|زِيَادَة|VIII=bertambah
+طير|2|terbang|طَيَرَان|II=menerbangkan
+عيش|2|hidup|عَيْش|
+صير|2|menjadi|صَيْرُورَة|II=menjadikan
+خوف|4|takut|خَوْف|II=menakut-nakuti;IV=menakutkan
+نوم|4|tidur|نَوْم|IV=menidurkan
+نيل|4|memperoleh|نَيْل|
+طول|5|panjang|طُول|IV=memanjangkan
+دعو|1|memanggil, berdoa|دُعَاء|VIII=mengaku;X=mengundang
+تلو|1|membaca (tilawah)|تِلَاوَة|
+عفو|1|memaafkan|عَفْو|
+رجو|1|berharap|رَجَاء|V=memohon
+نجو|1|selamat|نَجَاة|II=menyelamatkan;IV=menyelamatkan
+دنو|1|dekat|دُنُوّ|
+رمي|2|melempar|رَمْي|VIII=menjatuhkan diri
+مشي|2|berjalan kaki|مَشْي|
+هدي|2|memberi petunjuk|هِدَايَة|IV=menghadiahkan;VIII=mendapat petunjuk
+بكي|2|menangis|بُكَاء|IV=membuat menangis
+بني|2|membangun|بِنَاء|
+قضي|2|memutuskan|قَضَاء|VII=selesai;VIII=menuntut
+جري|2|mengalir|جَرَيَان|IV=menjalankan
+سعي|3|berusaha|سَعْي|
+نهي|3|melarang|نَهْي|VIII=berakhir;VI=saling melarang
+رعي|3|menggembala, menjaga|رِعَايَة|III=memperhatikan
+رضو|4|ridha|رِضًا|IV=membuat ridha;VI=saling ridha
+نسي|4|lupa|نِسْيَان|IV=membuat lupa;VI=pura-pura lupa
+بقي|4|tetap|بَقَاء|IV=menetapkan
+خشي|4|takut (karena hormat)|خَشْيَة|
+لقي|4|bertemu|لِقَاء|IV=melemparkan;V=menerima;III=menjumpai
+وعد|2|berjanji|وَعْد|IV=mengancam;VI=saling berjanji
+وصل|2|sampai, menyambung|وُصُول|IV=menyampaikan;VIII=berhubungan
+وجد|2|menemukan|وُجُود|IV=mengadakan
+وزن|2|menimbang|وَزْن|VIII=seimbang
+وقف|2|berhenti, wakaf|وُقُوف|IV=menghentikan;V=berhenti
+وضع|3|meletakkan|وَضْع|VI=rendah hati
+وقع|3|jatuh, terjadi|وُقُوع|IV=menjatuhkan
+وهب|3|menganugerahkan|وَهْب|
+وجل|4|takut gentar|وَجَل|
+وسع|4|luas|سَعَة|II=meluaskan;VIII=menjadi luas
+يسر|2|mudah|يُسْر|II=memudahkan;V=menjadi mudah
+يءس|4|putus asa|يَأْس|
+وقي|2|menjaga|وِقَايَة|VIII=bertakwa
+وفي|2|menepati|وَفَاء|II=menyempurnakan;V=mewafatkan
+ولي|6|mengurus, dekat|وِلَايَة|II=mengangkat pemimpin;V=memegang urusan
+طوي|2|melipat|طَيّ|VII=terlipat
+روي|2|meriwayatkan|رِوَايَة|
+نوي|2|berniat|نِيَّة|
+قوي|4|kuat|قُوَّة|II=menguatkan;V=menjadi kuat
+مدد|1|membentangkan|مَدّ|IV=menyuplai;VIII=memanjang;X=meminta bantuan
+ردد|1|menolak, mengembalikan|رَدّ|V=ragu-ragu;VIII=murtad
+عدد|1|menghitung|عَدّ|IV=menyiapkan;X=bersiap
+شدد|1|menguatkan, mengikat|شَدّ|II=menekankan;VIII=menjadi keras
+مرر|1|melewati|مُرُور|X=terus-menerus
+ظنن|1|menyangka|ظَنّ|
+حجج|1|berhaji, berhujjah|حَجّ|III=mendebat
+فرر|2|lari|فِرَار|
+تمم|2|sempurna|تَمَام|IV=menyempurnakan
+قلل|2|sedikit|قِلَّة|II=mengurangi;X=merdeka
+حبب|2|mencintai|حُبّ|IV=mencintai;II=membuat cinta
+مسس|4|menyentuh|مَسّ|III=bersentuhan
+ءمر|1|memerintah|أَمْر|VIII=bersekongkol;VI=bermusyawarah
+ءخذ|1|mengambil|أَخْذ|III=menghukum;VIII=menjadikan
+ءكل|1|makan|أَكْل|IV=memberi makan
+ءمن|4|merasa aman|أَمْن|IV=beriman;VIII=mempercayai
+ءذن|4|mengizinkan|إِذْن|II=mengumandangkan azan;X=meminta izin
+رءي|3|melihat|رُؤْيَة|IV=memperlihatkan
+جيء|2|datang|مَجِيء|
+شيء|3|menghendaki|مَشِيئَة|
+سوء|1|buruk|سُوء|IV=berbuat buruk
+حمر|1|mengupas (akar warna merah)|حَمْر|IX=memerah
+خضر|4|hijau|خُضْرَة|IX=menghijau
+بيض|2|bertelur|بَيْض|IX=menjadi putih;II=memutihkan
+عشب|4|berumput|عُشْب|XII=berumput lebat`.split('\n').map(l=>{const [r,b,m,ms,z]=l.split('|');return{r,b:+b,m,ms,z:Object.fromEntries((z||'').split(';').filter(Boolean).map(x=>x.split('=')))}});
+const KAMUSQ=[['دحرج','R1','menggelindingkan'],['دحرج','R2','menggelinding'],['ترجم','R1','menerjemahkan'],['زلزل','R1','mengguncang'],['وسوس','R1','membisikkan waswas'],['بسمل','R1','membaca basmalah'],['حمدل','R1','membaca hamdalah'],['طمءن','R4','tenang'],['قشعر','R4','merinding'],['حرجم','R3','berkumpul berdesakan']];
+
+const h=(cols,rows)=>'<div class="tw"><table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const A=s=>'<span class="ar">'+s+'</span>';
+const ul=l=>'<ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const LEVELS=['Mubtadi\'','Mutawassith','Mutaqaddim','Mutakhassis'];
+const MATERI=[
+/* MUBTADI */
+[0,'Mengenal Ilmu Sharaf','Mabadi\' \'asyrah ringkas',
+'<p><b>Sharaf</b> (tashrif) secara bahasa berarti mengubah. Menurut istilah ulama sharaf, ia mengubah satu asal kata ke berbagai bentuk untuk menghasilkan makna yang dikehendaki.</p>'+
+h(['Mabda\'','Isi'],[['Nama','Ilmu Sharaf / Tashrif'],['Objek','Kata Arab dari sisi bentuk: isim mutamakkin (mu\'rab) dan fi\'il mutasharrif'],['Buah','Menjaga lisan dari salah bentuk kata, memahami Al-Qur\'an dan hadis'],['Keutamaan','Ilmu alat yang utama bersama nahwu'],['Hubungan','Nahwu membahas akhir kata dalam kalimat; sharaf membahas bangunan kata'],['Peletak','Masyhur: Mu\'adz bin Muslim al-Harra\'; ada pendapat lain'],['Sumber','Al-Qur\'an, hadis, dan ucapan Arab yang fasih'],['Hukum','Fardhu kifayah']])+
+'<p>Ungkapan pesantren: '+A('الصَّرْفُ أُمُّ الْعُلُومِ وَالنَّحْوُ أَبُوهَا')+' — sharaf ibu segala ilmu dan nahwu ayahnya.</p>'],
+[0,'Huruf, Harakat, dan Kalimah','Bekal dasar membaca bentuk kata',
+h(['Tanda','Contoh','Bunyi'],[['Fathah',A('بَ'),'a'],['Kasrah',A('بِ'),'i'],['Dhammah',A('بُ'),'u'],['Sukun',A('بْ'),'mati'],['Syaddah',A('بَّ'),'ganda'],['Tanwin',A('بًا بٍ بٌ'),'an, in, un']])+
+'<p><b>Huruf \'illat</b>: '+A('و ا ي')+'. Selainnya huruf shahih. Hamzah dan huruf kembar punya hukum tersendiri.</p>'+
+h(['Kalimah','Pengertian','Contoh'],[['Isim','Menunjukkan makna tanpa terikat waktu',A('كِتَاب، مُسْلِم')],['Fi\'il','Menunjukkan peristiwa dan waktu',A('كَتَبَ، يَكْتُبُ، اُكْتُبْ')],['Harf','Maknanya sempurna bila bersama kata lain',A('فِي، مِنْ، هَلْ')]])],
+[0,'Mizan Sharfi (Timbangan Kata)','Fa\', \'ain, lam',
+'<p>Setiap kata ditimbang dengan huruf '+A('ف ع ل')+'. Huruf asli pertama disebut <b>fa\' fi\'il</b>, kedua <b>\'ain fi\'il</b>, ketiga <b>lam fi\'il</b>. Huruf tambahan ditulis apa adanya dalam timbangan.</p>'+
+h(['Kata','Wazan','Catatan'],[[A('كَتَبَ'),A('فَعَلَ'),'semua asli'],[A('مَكْتُوب'),A('مَفْعُول'),'mim dan waw tambahan'],[A('اِسْتَغْفَرَ'),A('اِسْتَفْعَلَ'),'alif, sin, ta tambahan'],[A('دَحْرَجَ'),A('فَعْلَلَ'),'ruba\'i: lam diulang'],[A('عَلَّمَ'),A('فَعَّلَ'),'\'ain digandakan'],[A('قُلْ'),A('فُلْ'),'\'ain dibuang'],[A('عِدْ'),A('عِلْ'),'fa\' dibuang']])+
+'<p>Huruf tambahan terkumpul dalam '+A('سَأَلْتُمُونِيهَا')+'. Selain itu, tambahan bisa berupa penggandaan huruf asli.</p>'],
+[0,'Tiga Fi\'il: Madhi, Mudhari\', Amr','Waktu dan ciri-cirinya',
+h(['Fi\'il','Waktu','Ciri','Contoh'],[['Madhi','lampau','menerima ta ta\'nits sakinah',A('نَصَرَ')],['Mudhari\'','kini / akan','diawali '+A('أ ن ي ت'),A('يَنْصُرُ')],['Amr','perintah','menunjukkan tuntutan, menerima ya mukhathabah',A('اُنْصُرْ')]])+
+'<p><b>Membentuk amr:</b> buang huruf mudhara\'ah, jazmkan akhirnya. Jika huruf berikutnya sukun, tambahkan hamzah washal: dhammah bila \'ain berharakat dhammah, selain itu kasrah. Pada wazan '+A('أَفْعَلَ')+' hamzahnya qatha\' berharakat fathah.</p>'],
+[0,'Dhamir dan Tashrif Lughawi','14 kata ganti',
+h(['Dhamir','Arti','Madhi','Mudhari\''],['فَعَلَ|يَفْعَلُ','فَعَلَا|يَفْعَلَانِ','فَعَلُوا|يَفْعَلُونَ','فَعَلَتْ|تَفْعَلُ','فَعَلَتَا|تَفْعَلَانِ','فَعَلْنَ|يَفْعَلْنَ','فَعَلْتَ|تَفْعَلُ','فَعَلْتُمَا|تَفْعَلَانِ','فَعَلْتُمْ|تَفْعَلُونَ','فَعَلْتِ|تَفْعَلِينَ','فَعَلْتُمَا|تَفْعَلَانِ','فَعَلْتُنَّ|تَفْعَلْنَ','فَعَلْتُ|أَفْعَلُ','فَعَلْنَا|نَفْعَلُ'].map((x,n)=>[A(S.PR[n]),S.PRID[n],A(x.split('|')[0]),A(x.split('|')[1])]))],
+[0,'Tashrif Istilahi dan Lughawi','Dua cara mentashrif',
+'<p><b>Istilahi</b>: perubahan antar bentuk (madhi, mudhari\', masdar, isim fa\'il, dan seterusnya). <b>Lughawi</b>: perubahan satu bentuk menurut pelaku (dhamir, bilangan, jenis).</p><p>Urutan istilahi yang lazim di pesantren: '+A('فَعَلَ يَفْعُلُ فَعْلًا وَمَفْعَلًا فَهُوَ فَاعِلٌ وَذَاكَ مَفْعُولٌ اُفْعُلْ لَا تَفْعُلْ مَفْعَلٌ مَفْعَلٌ مِفْعَلٌ')+'</p>'],
+[0,'Enam Bab Tsulatsi Mujarrad','Harakat \'ain madhi dan mudhari\'',
+h(['Bab','Harakat \'ain','Contoh','Kecenderungan'],[[1,'a – u',A(S.BAB[1].n),'banyak pada ajwaf/naqish wawi dan mudha\'af muta\'addi'],[2,'a – i',A(S.BAB[2].n),'banyak pada ajwaf/naqish ya\'i dan mitsal wawi'],[3,'a – a',A(S.BAB[3].n),'syarat umum: \'ain atau lam huruf halqi (ء ه ع ح غ خ)'],[4,'i – a',A(S.BAB[4].n),'sifat batin, sakit, gembira, sedih, warna'],[5,'u – u',A(S.BAB[5].n),'watak tetap; selalu lazim'],[6,'i – i',A(S.BAB[6].n),'sedikit jumlahnya']])+'<p>Bab suatu kata bersifat <b>sima\'i</b>. Pastikan lewat kamus.</p>'],
+/* MUTAWASSITH */
+[1,'Bina\' Tujuh (Aqsam al-Fi\'il)','Shahih dan mu\'tall',
+h(['Bina\'','Ciri','Contoh'],[['Shahih salim','bebas \'illat, hamzah, tadh\'if',A('نَصَرَ')],['Mudha\'af','\'ain dan lam sejenis',A('مَدَّ')],['Mahmuz','salah satu huruf asli hamzah',A('أَخَذَ، سَأَلَ، قَرَأَ')],['Mitsal','fa\' huruf \'illat',A('وَعَدَ، يَسَرَ')],['Ajwaf','\'ain huruf \'illat',A('قَالَ، بَاعَ')],['Naqish','lam huruf \'illat',A('دَعَا، رَمَى')],['Lafif maqrun','\'ain dan lam \'illat',A('طَوَى')],['Lafif mafruq','fa\' dan lam \'illat',A('وَقَى')]])+'<p>Bait masyhur pengelompokan: '+A('صَحِيح، مِثَال، مُضَاعَف، لَفِيف، نَاقِص، مَهْمُوز، أَجْوَف')+'.</p>'],
+[1,'Mujarrad dan Mazid','Peta seluruh wazan',
+h(['Kode','Wazan','Nama','Faidah'],Object.entries(S.INFO).map(([k,v])=>[k,A(v.w),v.n,v.f]))+'<p>Tambahan: ada pula wazan yang jarang seperti '+A('اِفْعَالَّ')+' (XI) dan '+A('اِفْعَوَّلَ')+' (XIII), serta wazan mulhaq.</p>'],
+[1,'Fi\'il Ma\'lum, Majhul, Lazim, Muta\'addi','Pelaku disebut atau tidak',
+h(['','Kaidah','Contoh'],[['Majhul madhi','huruf berharakat sebelum akhir dikasrah, huruf berharakat sebelumnya didhammah',A('نُصِرَ، اُسْتُخْرِجَ')],['Majhul mudhari\'','huruf pertama didhammah, sebelum akhir difathah',A('يُنْصَرُ، يُسْتَخْرَجُ')],['Ajwaf',"madhi menjadi ya mad",A('قِيلَ، يُقَالُ')],['Lazim','tidak butuh maf\'ul bih',A('جَلَسَ')],['Muta\'addi','butuh maf\'ul bih',A('كَتَبَ الدَّرْسَ')]])+'<p>Cara menjadikan lazim muta\'addi: hamzah ('+A('أَجْلَسَ')+'), tadh\'if ('+A('فَرَّحَ')+'), atau huruf jar ('+A('ذَهَبَ بِهِ')+').</p>'],
+[1,'Isim Musytaq','Turunan dari kata kerja',
+h(['Isim','Wazan tsulatsi','Mazid','Contoh'],[['Fa\'il',A('فَاعِل'),'mim dhammah, sebelum akhir kasrah',A('كَاتِب، مُعَلِّم')],['Maf\'ul',A('مَفْعُول'),'mim dhammah, sebelum akhir fathah',A('مَكْتُوب، مُكْرَم')],['Zaman/Makan',A('مَفْعَل، مَفْعِل'),'sama dengan maf\'ul',A('مَكْتَب، مَسْجِد')],['Alat',A('مِفْعَل، مِفْعَال، مِفْعَلَة'),'—',A('مِبْرَد، مِفْتَاح، مِكْنَسَة')],['Tafdhil',A('أَفْعَل، فُعْلَى'),'dibantu '+A('أَشَدُّ'),A('أَكْبَر، كُبْرَى')],['Sifat musyabbahah',A('فَعِيل، فَعْل، أَفْعَل، فَعْلَان'),'—',A('كَرِيم، سَهْل، أَحْمَر، عَطْشَان')],['Mubalaghah',A('فَعَّال، مِفْعَال، فَعُول، فَعِيل، فَعِل'),'—',A('غَفَّار، شَكُور، رَحِيم')]])],
+[1,'Masdar dan Ragamnya','Asal kata kerja',
+h(['Jenis','Pola','Contoh'],[['Qiyasi mazid','mengikuti wazan',A('تَعْلِيم، إِكْرَام، اِسْتِغْفَار')],['Mim',A('مَفْعَل / مَفْعِل'),A('مَضْرَب، مَوْعِد')],['Marrah',A('فَعْلَة'),A('جَلْسَة')+' sekali duduk'],['Hai\'ah',A('فِعْلَة'),A('جِلْسَة')+' cara duduk'],['Shina\'i','ya nisbah + ta',A('إِنْسَانِيَّة')],['Pola profesi',A('فِعَالَة'),A('تِجَارَة، زِرَاعَة')],['Pola penyakit/suara',A('فُعَال'),A('صُدَاع، صُرَاخ')],['Pola gerak',A('فَعَلَان'),A('طَيَرَان، غَلَيَان')]])],
+[1,'Nun Taukid, Lam Amr, La Nahi','Penguat dan perintah',
+'<p>Nun taukid ada dua: <b>tsaqilah</b> '+A('ـَنَّ')+' dan <b>khafifah</b> '+A('ـَنْ')+'. Masuk pada mudhari\' dan amr, tidak pada madhi. Khafifah tidak masuk pada dhamir tatsniyah dan nun jama\' muannats.</p>'+
+h(['Pelaku','Bentuk','Yang terjadi'],[['Mufrad',A('لَيَكْتُبَنَّ'),'huruf akhir fathah'],['Tatsniyah',A('لَيَكْتُبَانِّ'),'nun rafa\' dibuang, nun taukid kasrah'],['Jama\' lk',A('لَيَكْتُبُنَّ'),'waw dibuang, dhammah tersisa'],['Mukhathabah',A('لَتَكْتُبِنَّ'),'ya dibuang, kasrah tersisa'],['Jama\' pr',A('لَيَكْتُبْنَانِّ'),'ada alif pemisah']])+'<p>Lam amr: '+A('لِيُنْفِقْ')+'. La nahi: '+A('لَا تَحْزَنْ')+'. Keduanya menjazmkan.</p>'],
+[1,'Jenis dan Bilangan Isim','Mudzakkar, muannats, tatsniyah, jamak',
+h(['Bentuk','Cara','Contoh'],[['Muannats','ta marbuthah, alif maqshurah, alif mamdudah',A('مُسْلِمَة، كُبْرَى، حَمْرَاء')],['Mutsanna',A('ـَانِ / ـَيْنِ'),A('كِتَابَانِ')],['Jamak mudzakkar salim',A('ـُونَ / ـِينَ'),A('مُسْلِمُونَ')],['Jamak muannats salim',A('ـَاتٌ'),A('مُسْلِمَاتٌ')],['Maqshur ditatsniyah','alif ke-3 kembali ke asal; ke-4+ jadi ya',A('عَصَوَانِ، فَتَيَانِ، مُصْطَفَيَانِ')],['Manqush dijamak','ya dibuang',A('قَاضُونَ، قَاضِينَ')]])],
+/* MUTAQADDIM */
+[2,'Qawa\'id I\'lal Pokok','Perubahan huruf \'illat (ringkasan)',
+h(['No','Kaidah','Proses'],[
+[1,'Waw/ya berharakat setelah fathah menjadi alif (dengan syarat-syaratnya)',A('صَوَنَ ← صَانَ ، بَيَعَ ← بَاعَ')],
+[2,'Harakat waw/ya dipindah ke huruf shahih mati sebelumnya',A('يَقْوُلُ ← يَقُولُ ، يَبْيِعُ ← يَبِيعُ')],
+[3,'Waw/ya sesudah alif pada isim fa\'il ajwaf menjadi hamzah',A('قَاوِل ← قَائِل')],
+[4,'Waw dan ya bertemu, yang pertama mati: waw jadi ya lalu idgham',A('مَيْوِت ← مَيِّت')],
+[5,'Dhammah/kasrah pada waw/ya di akhir dibuang karena berat',A('يَدْعُوُ ← يَدْعُو ، يَرْمِيُ ← يَرْمِي')],
+[6,'Waw di urutan keempat atau lebih di akhir, tanpa dhammah sebelumnya, jadi ya',A('يُزَكِّوُ ← يُزَكِّي')],
+[7,'Waw antara fathah (huruf mudhara\'ah) dan kasrah dibuang',A('يَوْعِدُ ← يَعِدُ')],
+[8,'Waw di akhir setelah kasrah menjadi ya',A('رَضِوَ ← رَضِيَ')],
+[9,'Isim maf\'ul ajwaf: salah satu huruf mati dibuang',A('مَصْوُون ← مَصُون ، مَبْيُوع ← مَبِيع')],
+[10,'Waw mati setelah kasrah menjadi ya',A('مِوْزَان ← مِيزَان')],
+[11,'Ya mati setelah dhammah menjadi waw',A('مُيْسِر ← مُوسِر')],
+[12,'Dua huruf mati bertemu: huruf \'illat dibuang',A('قُوْلْ ← قُلْ')],
+[13,'Waw/ya di akhir setelah alif tambahan menjadi hamzah',A('دُعَاو ← دُعَاء ، بِنَاي ← بِنَاء')],
+[14,'Waw setelah dhammah di akhir isim: dhammah jadi kasrah, waw jadi ya',A('أَدْلُوٌ ← أَدْلٍ')]])+'<p>Setiap kaidah memiliki syarat dan pengecualian (misalnya '+A('عَوِرَ')+' tidak di-i\'lal). Rinciannya ada dalam Qawa\'id al-I\'lal dan Syadza al-\'Arf. Nomor di sini urutan aplikasi, bukan nomor kitab.</p>'],
+[2,'Ibdal dalam Ifta\'ala','Penggantian huruf ta',
+h(['Fa\' fi\'il','Perubahan ta','Contoh'],[[A('ص ض'),'menjadi tha',A('اِصْطَبَرَ، اِضْطَرَبَ')],[A('ط'),'tha lalu idgham',A('اِطَّلَعَ')],[A('ظ'),'tha (boleh idgham)',A('اِظْطَلَمَ، اِظَّلَمَ')],[A('د'),'dal lalu idgham',A('اِدَّعَى')],[A('ذ'),'dal (boleh idgham)',A('اِذَّكَرَ، اِدَّكَرَ')],[A('ز'),'dal',A('اِزْدَحَمَ')],[A('و ي'),'fa\' jadi ta lalu idgham',A('اِتَّصَلَ، اِتَّسَرَ')],[A('ث'),'idgham',A('اِثَّأَرَ')]])],
+[2,'Idgham','Wajib, boleh, terlarang',
+h(['Hukum','Keadaan','Contoh'],[['Wajib','dua huruf sejenis, keduanya berharakat dalam satu kata (dengan syarat)',A('مَدَدَ ← مَدَّ')],['Boleh','mudhari\' majzum mufrad dan amr mufrad',A('لَمْ يَمُدَّ / لَمْ يَمْدُدْ ، مُدَّ / اُمْدُدْ')],['Terlarang (fakk)','huruf kedua mati karena dhamir rafa\' mutaharrik',A('مَدَدْتُ ، يَمْدُدْنَ')],['Terlarang','pola isim tertentu',A('سَبَب، دُرَر، سُرُر')]])],
+[2,'Kaidah Hamzah','Takhfif dan penulisan',
+h(['Posisi','Kaidah','Contoh'],[['Awal','di atas alif; kasrah di bawah',A('أَخَذَ، إِيمَان')],['Tengah','ikut harakat terkuat: kasrah, lalu dhammah, lalu fathah',A('سُئِلَ، مُؤْمِن، سَأَلَ')],['Akhir','ikut harakat sebelumnya; setelah mati ditulis sendiri',A('قَرَأَ، قَارِئ، شَيْء')],['Dua hamzah','yang kedua mati jadi huruf mad',A('ءَءْمَنَ ← آمَنَ')],['Buang khusus','tiga amr masyhur',A('خُذْ، كُلْ، مُرْ')],['Ra\'a','hamzah dibuang pada mudhari\'',A('يَرَى، أَرَى')]])+'<p>Hamzah washal: amr tsulatsi, wazan VII–X ke atas beserta masdarnya, dan isim tertentu seperti '+A('اِسْم، اِبْن، اِمْرَأَة')+'.</p>'],
+[2,'Jamak Taksir','Qillah, katsrah, shighah muntaha',
+h(['Golongan','Wazan','Contoh'],[['Qillah (3–10)',A('أَفْعُل'),A('أَشْهُر')],['',A('أَفْعَال'),A('أَقْلَام')],['',A('أَفْعِلَة'),A('أَرْغِفَة')],['',A('فِعْلَة'),A('فِتْيَة')],['Katsrah',A('فُعْل'),A('حُمْر')],['',A('فُعُل'),A('كُتُب')],['',A('فُعَل'),A('غُرَف')],['',A('فِعَل'),A('قِطَع')],['',A('فُعَلَة'),A('قُضَاة')],['',A('فَعَلَة'),A('طَلَبَة')],['',A('فِعَال'),A('رِجَال')],['',A('فُعُول'),A('قُلُوب')],['',A('فُعَّال'),A('طُلَّاب')],['',A('فُعَلَاء'),A('عُلَمَاء')],['',A('أَفْعِلَاء'),A('أَنْبِيَاء')],['Muntaha al-jumu\'',A('مَفَاعِل'),A('مَسَاجِد')],['',A('مَفَاعِيل'),A('مَفَاتِيح')],['',A('فَوَاعِل'),A('خَوَاتِم')],['',A('فَعَائِل'),A('رَسَائِل')]])],
+[2,'Jamid, Musytaq, dan Mutasharrif','Klasifikasi asal kata',
+ul(['<b>Isim jamid</b>: tidak diambil dari kata lain, berupa zat ('+A('رَجُل')+') atau makna / masdar ('+A('عِلْم')+').','<b>Fi\'il jamid</b>: tidak ditashrif, misalnya '+A('لَيْسَ، عَسَى، نِعْمَ، بِئْسَ')+'.','<b>Tasharruf tam</b>: punya madhi, mudhari\', amr.','<b>Tasharruf naqish</b>: sebagian saja, misalnya '+A('كَادَ يَكَادُ، مَا زَالَ يَزَالُ')+'.','<b>Maqshur, manqush, mamdud, shahih akhir</b>: pembagian isim menurut huruf akhirnya.'])],
+/* MUTAKHASSIS */
+[3,'Tashghir','Pola pengecilan',
+h(['Pola','Untuk','Contoh'],[[A('فُعَيْل'),'tiga huruf',A('جَبَل ← جُبَيْل')],[A('فُعَيْعِل'),'empat huruf',A('دِرْهَم ← دُرَيْهِم')],[A('فُعَيْعِيل'),'lima huruf dengan mad ke-4',A('مِفْتَاح ← مُفَيْتِيح')],['kembali ke asal','huruf yang berubah',A('بَاب ← بُوَيْب ، نَاب ← نُيَيْب')],['ta muannats','muannats ma\'nawi tiga huruf',A('شَمْس ← شُمَيْسَة')]])+'<p>Faidah: mengecilkan ukuran, menyedikitkan, mendekatkan, kasih sayang, atau meremehkan.</p>'],
+[3,'Nisbah','Ya musyaddadah',
+h(['Keadaan','Perubahan','Contoh'],[['Ta marbuthah','dibuang',A('مَكَّة ← مَكِّيّ')],['Pola fa\'ilah','ya dibuang, \'ain fathah (dengan syarat)',A('مَدِينَة ← مَدَنِيّ')],['Alif ke-3','jadi waw',A('فَتًى ← فَتَوِيّ')],['Mamdudah ta\'nits','hamzah jadi waw',A('صَحْرَاء ← صَحْرَاوِيّ')],['Lam terbuang','dikembalikan',A('أَب ← أَبَوِيّ')],['Jamak','dikembalikan ke mufrad (pendapat Bashrah)',A('كُتُب ← كِتَابِيّ')],['Sima\'i','tidak mengikuti kaidah',A('رَيّ ← رَازِيّ')]])],
+[3,'Waqaf dan Imalah','Fonologi dalam sharaf klasik',
+ul(['Waqaf dengan sukun adalah asalnya.','Tanwin fathah diganti alif saat waqaf: '+A('رَأَيْتُ زَيْدَا')+'.','Ta marbuthah menjadi ha: '+A('رَحْمَهْ')+'.','Ragam lain: raum, isymam, tadh\'if, naql.','Ha saktah pada fi\'il yang tinggal satu huruf: '+A('قِهْ، عِهْ')+'.','<b>Imalah</b>: memiringkan fathah ke arah kasrah, contoh riwayat Hafsh: '+A('مَجْرَ۪ىٰهَا')+' (Hud: 41).'])],
+[3,'Isytiqaq: Shaghir, Kabir, Akbar','Teori derivasi',
+h(['Jenis','Hubungan','Contoh masyhur'],[['Shaghir (ashghar)','huruf dan urutan sama',A('ضَرَبَ ← ضَارِب')],['Kabir (qalb)','huruf sama, urutan beda',A('جَذَبَ / جَبَذَ')],['Akbar (ibdal)','huruf berdekatan makhraj',A('نَعَقَ / نَهَقَ')],['Kubbar (naht)','menyingkat rangkaian kata',A('بَسْمَلَ، حَوْقَلَ، حَمْدَلَ')]])+'<p>Ibnu Jinni dalam Al-Khasha\'ish dikenal membahas luas hubungan makna antar susunan huruf (isytiqaq akbar menurut istilahnya, yaitu permutasi). Penamaan tingkatannya berbeda antar ulama.</p>'],
+[3,'Khilaf Bashrah dan Kufah','Perdebatan klasik',
+h(['Masalah','Bashrah','Kufah'],[['Asal isytiqaq','masdar','fi\'il'],['Asal kata '+A('اِسْم'),A('السُّمُوّ')+' (tinggi)',A('الْوَسْم')+' (tanda)'],['Huruf asli minimal pada ruba\'i/khumasi','mengakui bentuk 4 dan 5 huruf asli','sebagian menganggap kelebihan dari tiga adalah tambahan']])+'<p>Rujukan: Al-Inshaf fi Masa\'il al-Khilaf karya Abu al-Barakat al-Anbari.</p>'],
+[3,'Metode Analisis Sharaf','Langkah membedah satu kata',
+ul(['1. Tentukan jenis: isim, fi\'il, atau harf.','2. Lepaskan awalan, dhamir, dan akhiran i\'rab.','3. Cari huruf asli; kembalikan huruf yang diganti atau dibuang lewat mudhari\', masdar, atau jamak.','4. Tentukan wazan dan bab.','5. Tentukan bina\'.','6. Jelaskan i\'lal, ibdal, atau idgham yang terjadi.','7. Tentukan shighah, dhamir, dan faidah makna.'])+'<p>Contoh '+A('زِدْنِي')+' (Thaha: 114): fi\'il amr, akar '+A('ز ي د')+', ajwaf ya\'i, wazan '+A('فِلْ')+' karena \'ain dibuang, diikuti nun wiqayah dan ya mutakallim.</p><p>Contoh '+A('عَلَّمَ')+' (Al-Baqarah: 31): wazan '+A('فَعَّلَ')+', faidah ta\'diyah.</p><p>Contoh '+A('اِقْرَأْ')+' (Al-\'Alaq: 1): amr tsulatsi mahmuz lam dari '+A('قَرَأَ يَقْرَأُ')+'.</p>']
+];
+const REF=[
+['Dasar',0,'الأمثلة التصريفية','Al-Amtsilah at-Tashrifiyyah','KH. Muhammad Ma\'shum bin Ali','Tabel tashrif istilahi dan lughawi, pegangan pesantren Nusantara.'],
+['Dasar',0,'متن البناء والأساس','Bina\' al-Af\'al wal-Asas','Dinisbatkan kepada Mulla \'Abdullah ad-Danqazi','Pengenalan bab dan wazan.'],
+['Dasar',1,'المقصود','Al-Maqshud','Dinisbatkan kepada Imam Abu Hanifah (diperselisihkan)','Matan ringkas sharaf.'],
+['Menengah',1,'نظم المقصود','Nazhm al-Maqshud','Syaikh Ahmad bin \'Abdurrahim ath-Thahthawi','Nazham dari Al-Maqshud.'],
+['Menengah',1,'قواعد الإعلال','Qawa\'id al-I\'lal','KH. Mundzir Nadzir','Kaidah i\'lal secara praktis.'],
+['Menengah',1,'تصريف العزي','Tashrif al-\'Izzi','\'Izzuddin az-Zanjani (abad ke-7 H)','Matan masyhur; disyarahi at-Taftazani.'],
+['Menengah',1,'جامع الدروس العربية','Jami\' ad-Durus al-\'Arabiyyah','Mushthafa al-Ghalayaini','Nahwu dan sharaf terpadu.'],
+['Lanjut',2,'لامية الأفعال','Lamiyyat al-Af\'al','Ibnu Malik (w. 672 H)','Nazham tentang bentuk fi\'il dan masdar.'],
+['Lanjut',2,'مراح الأرواح','Marah al-Arwah','Ahmad bin \'Ali bin Mas\'ud','Pembahasan sharaf per bina\'.'],
+['Lanjut',2,'شذا العرف في فن الصرف','Syadza al-\'Arf','Ahmad al-Hamalawi (w. 1351 H)','Ringkas, lengkap, dan sistematis.'],
+['Lanjut',2,'التطبيق الصرفي','At-Tathbiq ash-Sharfi','\'Abduh ar-Rajihi','Latihan terapan modern.'],
+['Lanjut',2,'ألفية ابن مالك','Alfiyyah (bab tashrif)','Ibnu Malik','Bab-bab sharf di bagian akhir; baca bersama syarah Ibnu \'Aqil.'],
+['Induk',3,'الكتاب','Al-Kitab','Sibawaih (abad ke-2 H)','Sumber tertua yang lengkap.'],
+['Induk',3,'المنصف','Al-Munshif','Ibnu Jinni (w. 392 H)','Syarah atas At-Tashrif karya al-Mazini.'],
+['Induk',3,'الخصائص','Al-Khasha\'ish','Ibnu Jinni','Filsafat bahasa dan isytiqaq.'],
+['Induk',3,'نزهة الطرف في علم الصرف','Nuzhat ath-Tharf','Al-Maidani (w. 518 H)','Risalah sharaf.'],
+['Induk',3,'الشافية وشرحها','Asy-Syafiyah dan Syarahnya','Ibnu al-Hajib; syarah Radhiyuddin al-Astarabadzi','Rujukan tingkat tinggi.'],
+['Induk',3,'الممتع الكبير في التصريف','Al-Mumti\'','Ibnu \'Ushfur (w. 669 H)','Pembahasan mendalam ibdal dan ziyadah.'],
+['Induk',3,'الإنصاف في مسائل الخلاف','Al-Inshaf','Abu al-Barakat al-Anbari (w. 577 H)','Khilaf Bashrah dan Kufah.'],
+['Modern',3,'المغني في تصريف الأفعال','Al-Mughni fi Tashrif al-Af\'al','Muhammad \'Abdul Khaliq \'Udhaimah','Tashrif fi\'il secara menyeluruh.'],
+['Kamus',1,'المعجم الوسيط','Al-Mu\'jam al-Wasith','Majma\' al-Lughah al-\'Arabiyyah Kairo','Untuk memastikan bab dan masdar.'],
+['Kamus',1,'المنور','Al-Munawwir','A.W. Munawwir','Kamus Arab–Indonesia.'],
+['Kamus',3,'لسان العرب','Lisan al-\'Arab','Ibnu Manzhur (w. 711 H)','Ensiklopedia kosakata.'],
+['Kamus',3,'القاموس المحيط','Al-Qamus al-Muhith','Al-Fairuzabadi (w. 817 H)','Kamus ringkas dan padat.'],
+['Kamus',2,'A Dictionary of Modern Written Arabic','Hans Wehr','Hans Wehr','Kamus Arab–Inggris disusun per akar.']
+];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='sharaf-lengkap-v1';
+let DB={level:3,done:{},fav:[],custom:[],notes:'',size:1,harakat:true,font:'Amiri',theme:'',score:{b:0,s:0,best:0}};
+try{Object.assign(DB,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const strip=s=>s.replace(/[ً-ْٰ]/g,'');
+const H=s=>DB.harakat?s:strip(s);
+const ar=s=>'<span class="ar">'+esc(H(s||'—'))+'</span>';
+const all=()=>[...DB.custom,...KAMUS];
+const sp=r=>S.norm(r).join(' ');
+let cur={r:'كتب',f:'I',b:1,tab:'ist'};
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,2200)}
+function copy(t){const fb=()=>{$('#clip').hidden=false;const a=$('#cliptext');a.value=t;a.select()};try{navigator.clipboard.writeText(t).then(()=>toast('Tersalin'),fb)}catch(e){fb()}}
+function entry(r,b){const k=S.norm(r).join('');return all().find(x=>S.norm(x.r).join('')===k&&(x.b===b))}
+
+/* ---------- Tashrif ---------- */
+function openRoot(r,f,b){cur.r=r;cur.f=f||'I';if(b)cur.b=b;go('tashrif');renderT()}
+function renderT(){
+ $('#root').value=sp(cur.r)||cur.r;$('#form').value=cur.f;$('#bab').value=cur.b;$('#bab').disabled=cur.f!=='I';
+ const out=$('#tout');let v;
+ try{v=S.build(cur.r,cur.f,cur.b)}catch(e){out.innerHTML='<p class="warn">'+esc(e.message)+'</p>';$('#tiles').innerHTML='';return}
+ cur.v=v;
+ const lab=v.root.length===4?['ف','ع','ل','ل']:['ف','ع','ل'];
+ $('#tiles').innerHTML=v.root.map((c,k)=>'<div class="tile t'+k+'"><b>'+esc(c)+'</b><small>'+lab[k]+'</small></div>').join('');
+ const e=cur.f==='I'?entry(cur.r,cur.b):all().find(x=>S.norm(x.r).join('')===v.key);
+ const q=KAMUSQ.find(x=>x[0]===v.key&&x[1]===cur.f);
+ const mean=cur.f==='I'?e&&e.m:(e&&e.z[cur.f])||(q&&q[2]);
+ const masdar=cur.f==='I'?(e&&e.ms?e.ms+'ٌ':null):v.masdar;
+ const dict=all().find(x=>S.norm(x.r).join('')===v.key);
+ let warn='';
+ if(cur.f==='I'&&dict&&!e) warn='Menurut kamus aplikasi, akar ini mengikuti bab '+dict.b+'. Hasil bab '+cur.b+' mungkin tidak dipakai orang Arab.';
+ else if(!mean) warn='Bentuk ini dihasilkan secara qiyas dan belum ada di kamus aplikasi. Periksa di kamus apakah dipakai.';
+ const P=v.P,info=S.INFO[cur.f];
+ const fav=DB.fav.includes(v.key+'|'+cur.f+'|'+cur.b);
+ let html='<div class="meta"><span class="chip">'+v.bina.id+' · '+ar(v.bina.ar)+'</span><span class="chip">'+(cur.f==='I'?'Bab '+cur.b+' · '+ar(S.BAB[cur.b].n):'Wazan '+cur.f+' · '+ar(info.w))+'</span>'+(mean?'<span class="chip gold">'+esc(mean)+'</span>':'')+'<button class="btn" id="favb">'+(fav?'★ Tersimpan':'☆ Simpan')+'</button><button class="btn" id="cpy">Salin semua</button></div>';
+ if(warn)html+='<p class="note">'+esc(warn)+'</p>';
+ html+='<p class="note">'+esc(info.f)+'</p><div class="tabs" role="tablist">'+[['ist','Istilahi'],['lug','Lughawi'],['tau','Taukid & Nahi'],['maj','Majhul'],['ism','Tashrif Isim']].map(([k,n])=>'<button data-tab="'+k+'" class="'+(cur.tab===k?'on':'')+'">'+n+'</button>').join('')+'</div>';
+ const cards=[['Fi\'il madhi',P.madhi[0]],['Fi\'il mudhari\'',P.mudhari[0]],['Masdar',masdar||(cur.f==='I'?'sima\'i':null)],['Isim fa\'il',v.fail],['Isim maf\'ul',v.pas?v.maf:null],['Fi\'il amr',P.amr[0]],['Fi\'il nahi',v.nahi[0]],['Isim zaman / makan',v.zm],['Fi\'il madhi majhul',P.mmadhi&&P.mmadhi[0]],['Fi\'il mudhari\' majhul',P.mmudhari&&P.mmudhari[0]]];
+ const tbl=(cols,idx)=>'<div class="tw"><table class="conj"><thead><tr><th>Dhamir</th>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+idx.map(n=>'<tr><th>'+ar(S.PR[n])+'<small>'+S.PRID[n]+'</small></th>'+cols.map(c=>{const w=c[1][c[2]?n-6:n];return '<td data-c="'+esc(w)+'">'+ar(w)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>';
+ const I=[...Array(14).keys()],M=[6,7,8,9,10,11];
+ if(cur.tab==='ist'){
+  html+='<div class="grid">'+cards.map(([n,w])=>'<button class="form" data-c="'+esc(w||'')+'"><small>'+n+'</small>'+(w==='sima\'i'?'<em>sima\'i, lihat kamus</em>':ar(w))+'</button>').join('')+'</div>';
+  if(cur.f==='I')html+='<p class="note">Isim zaman/makan dan masdar tsulatsi memiliki pengecualian sima\'i, contoh '+ar('مَسْجِد، مَشْرِق')+'.</p>';
+  if(v.extra.length)html+='<h3>Turunan tambahan (pola qiyas)</h3><div class="tw"><table><tbody>'+v.extra.map(x=>'<tr><th>'+x[0]+'</th><td>'+ar(x[1])+'</td><td><small>'+x[2]+'</small></td></tr>').join('')+'</tbody></table></div>';
+ }else if(cur.tab==='lug'){
+  html+='<h3>Madhi dan mudhari\'</h3>'+tbl([['Madhi',P.madhi],['Mudhari\' marfu\'',P.mudhari],['Manshub (لَنْ)',P.manshub],['Majzum (لَمْ)',P.majzum]],I)+'<h3>Amr (mukhathab)</h3>'+tbl([['Amr',P.amr,1],['Nahi',v.nahi,1]],M);
+  if(v.bina.k==='mudhaaf')html+='<p class="note">Pada mudha\'af, majzum dan amr mufrad boleh idgham (ditampilkan) atau dipisah.</p>';
+ }else if(cur.tab==='tau'){
+  html+='<h3>Mudhari\' dengan nun taukid</h3>'+tbl([['Tsaqilah',P.tsaqilah],['Khafifah',P.khafifah]],I)+'<h3>Amr dengan nun taukid tsaqilah</h3>'+tbl([['Amr muakkad',P.amrT,1]],M);
+ }else if(cur.tab==='maj'){
+  html+=P.mmadhi?tbl([['Madhi majhul',P.mmadhi],['Mudhari\' majhul',P.mmudhari],['Majzum majhul',P.mmajzum]],I)+'<p class="note">Fi\'il lazim hanya dimajhulkan bersama zharaf, jar-majrur, atau masdar.</p>':'<p class="note">Wazan ini lazim sehingga tidak dibuat majhul.</p>';
+ }else{
+  const L=['Mufrad mudzakkar','Mutsanna mudzakkar','Jamak mudzakkar','Mufrad muannats','Mutsanna muannats','Jamak muannats'];
+  const F1=v.decl(v.fail),F2=v.pas&&v.maf?v.decl(v.maf):null;
+  html+='<div class="tw"><table class="conj"><thead><tr><th>Bentuk</th><th>Isim fa\'il</th>'+(F2?'<th>Isim maf\'ul</th>':'')+'</tr></thead><tbody>'+L.map((n,k)=>'<tr><th>'+n+'</th><td>'+ar(F1[k])+'</td>'+(F2?'<td>'+ar(F2[k])+'</td>':'')+'</tr>').join('')+'</tbody></table></div><p class="note">Keadaan rafa\'. Jamak taksir bersifat sima\'i.</p>';
+ }
+ out.innerHTML=html;
+ cur.text=[v.root.join(' '),...cards.filter(c=>c[1]).map(c=>c[0]+': '+c[1]),'','Dhamir | Madhi | Mudhari',...S.PR.map((p,n)=>p+' | '+P.madhi[n]+' | '+P.mudhari[n])].join('\n');
+ $('#favb').onclick=()=>{const k=v.key+'|'+cur.f+'|'+cur.b;DB.fav=fav?DB.fav.filter(x=>x!==k):[...DB.fav,k];save();renderT();renderK()};
+ $('#cpy').onclick=()=>copy(H(cur.text));
+}
+/* ---------- Analisis ---------- */
+let INDEX=null;
+const key=s=>strip(s.normalize('NFC')).replace(/[أإآ]/g,'ا').replace(/ٱ/g,'ا');
+const marks=s=>s.normalize('NFD').replace(/ـ/g,'');
+function makeIndex(){
+ INDEX=new Map();
+ const add=(w,o)=>{if(!w||w==='—')return;const k=key(w);if(!INDEX.has(k))INDEX.set(k,[]);INDEX.get(k).push({w,...o})};
+ const list=[];all().forEach(e=>{list.push([e.r,'I',e.b,e.m,e.ms]);for(const f in e.z)list.push([e.r,f,e.b,e.z[f]])});KAMUSQ.forEach(q=>list.push([q[0],q[1],1,q[2]]));
+ const N={madhi:'Madhi',mudhari:'Mudhari\' marfu\'',manshub:'Mudhari\' manshub',majzum:'Mudhari\' majzum',tsaqilah:'Taukid tsaqilah',khafifah:'Taukid khafifah',mmadhi:'Madhi majhul',mmudhari:'Mudhari\' majhul',mmajzum:'Majzum majhul',amr:'Amr',amrT:'Amr muakkad'};
+ for(const [r,f,b,m,ms] of list){let v;try{v=S.build(r,f,b)}catch(e){continue}
+  const o={r,f,b,m};
+  for(const k in N){const a=v.P[k];if(!a)continue;a.forEach((w,n)=>add(w,{...o,s:N[k],d:S.PR[k.startsWith('amr')?n+6:n]}))}
+  const isim=(w,s)=>{if(!w)return;add(w,{...o,s});const d=v.decl(w);d.slice(1).forEach(x=>add(x,{...o,s:s+' (tashrif isim)'}))};
+  isim(v.fail,'Isim fa\'il');if(v.pas)isim(v.maf,'Isim maf\'ul');
+  add(v.zm,{...o,s:'Isim zaman/makan'});add(f==='I'?(ms&&ms+'ٌ'):v.masdar,{...o,s:'Masdar'});
+ }
+}
+function score(a,b){ /* cocokkan harakat yang diketik pengguna */
+ const p=s=>{const u=[];for(const c of marks(s)){if(/[ً-ْ]/.test(c)&&u.length)u[u.length-1].m.push(c);else if(!/[ٓ-ٕ]/.test(c))u.push({m:[]})}return u};
+ const x=p(a),y=p(b);let bad=0;x.forEach((c,k)=>{c.m.forEach(m=>{if(y[k]&&!y[k].m.includes(m)&&!/[ً-ٍ]/.test(m)&&!(k===x.length-1))bad++})});return bad}
+function analyze(){
+ const raw=$('#word').value.trim(),out=$('#aout');if(!raw){out.innerHTML='<p class="note">Ketik satu atau beberapa kata Arab, dengan atau tanpa harakat.</p>';return}
+ if(!INDEX)makeIndex();
+ out.innerHTML=raw.split(/\s+/).slice(0,12).map(word=>{
+  if(['لم','لن','لا','في','من','على','الى','عن','قد','هل','ما','ان'].includes(key(word)))return '<section class="res"><h3>'+ar(word)+' <small>harf / kata tugas (tidak ditashrif)</small></h3></section>';
+  const tries=[[word,'']];let w=word,pre='';
+  for(let n=0;n<3;n++){const m=w.match(/^([وفسل])[ً-ْ]*/);if(!m||strip(w).length<3)break;pre+=m[1]+' ';w=w.slice(m[0].length);tries.push([w,pre])}
+  const k0=key(word);for(const p of ['لن','لم','لا'])if(k0.startsWith(p)&&k0.length>4)tries.push([k0.slice(2),p+' ']);
+  let res=[],used='';
+  for(const [t,p] of tries){const k=key(t);let c=INDEX.get(k)||INDEX.get(k+'')||[];
+   if(c.length){const sc=c.map(x=>[score(t,x.w),x]);const min=Math.min(...sc.map(x=>x[0]));res=sc.filter(x=>x[0]===min).map(x=>x[1]);used=p;break}}
+  if(!res.length)return '<section class="res"><h3>'+ar(word)+'</h3><p class="note">Tidak ditemukan. Penganalisis hanya mengenali turunan dari akar di kamus. Tambahkan akarnya lewat menu Kamus, atau lepaskan dhamir objek di akhir kata.</p></section>';
+  const seen=new Set();res=res.filter(x=>{const k=x.r+x.f+x.s+(x.d||'')+x.w;if(seen.has(k))return false;seen.add(k);return true});
+  return '<section class="res"><h3>'+ar(word)+' <small>'+res.length+' kemungkinan'+(used?' · awalan dilepas: '+esc(used):'')+'</small></h3><div class="tw"><table><thead><tr><th>Bentuk</th><th>Shighah</th><th>Dhamir</th><th>Akar</th><th>Wazan</th><th>Arti asal</th></tr></thead><tbody>'+res.slice(0,30).map(x=>'<tr class="click" data-open="'+x.r+'|'+x.f+'|'+x.b+'"><td>'+ar(x.w)+'</td><td>'+x.s+'</td><td>'+(x.d?ar(x.d):'')+'</td><td>'+ar(sp(x.r))+'<small>'+S.bina(S.norm(x.r)).id+'</small></td><td>'+(x.f==='I'?'Bab '+x.b:x.f+' '+ar(S.INFO[x.f].w))+'</td><td>'+esc(x.m)+'</td></tr>').join('')+'</tbody></table></div></section>'}).join('');
+}
+/* ---------- Kamus ---------- */
+function renderK(){
+ const q=$('#kq').value.trim().toLowerCase(),bf=$('#kbina').value,bb=$('#kbab').value,qk=key(q).replace(/\s/g,'').replace(/[أإؤئ]/g,'ء');
+ const L=all().filter(e=>{const r=S.norm(e.r).join(''),bn=S.bina(S.norm(e.r)).k;
+  if(bf&&bn!==bf)return false;if(bb&&e.b!=bb)return false;
+  if(!q)return true;return /[ء-ي]/.test(q)?r.includes(S.norm(qk).join('')):(e.m+' '+Object.values(e.z).join(' ')).toLowerCase().includes(q)});
+ $('#kcount').textContent=L.length+' akar';
+ $('#klist').innerHTML=L.map(e=>{let v;try{v=S.build(e.r,'I',e.b)}catch(x){return''}
+  return '<article class="verb"><button class="head" data-open="'+e.r+'|I|'+e.b+'">'+ar(v.P.madhi[0]+' '+v.P.mudhari[0])+'<span>'+esc(e.m)+'</span><small>'+v.bina.id+' · bab '+e.b+(e.ms?' · masdar '+esc(H(e.ms)):'')+'</small></button><div class="der">'+Object.entries(e.z).map(([f,m])=>{let d;try{d=S.build(e.r,f,e.b).P.madhi[0]}catch(x){return''}return '<button data-open="'+e.r+'|'+f+'|'+e.b+'">'+ar(d)+' '+esc(m)+'</button>'}).join('')+(e.c?'<button data-del="'+e.r+'|'+e.b+'">Hapus</button>':'')+'</div></article>'}).join('')||'<p class="note">Tidak ada yang cocok.</p>';
+ $('#favlist').innerHTML=DB.fav.length?DB.fav.map(k=>{const [r,f,b]=k.split('|');try{return '<button data-open="'+k+'">'+ar(S.build(r,f,+b).P.madhi[0])+' '+f+'</button>'}catch(e){return''}}).join(''):'<span class="note">Belum ada. Tekan ☆ Simpan di halaman Tashrif.</span>';
+}
+/* ---------- Materi ---------- */
+let mlv=0;
+function renderM(){
+ $('#mlv').innerHTML=LEVELS.map((n,k)=>{const t=MATERI.filter(m=>m[0]===k),d=t.filter(m=>DB.done[m[1]]).length;return '<button class="'+(mlv===k?'on':'')+'" data-mlv="'+k+'">'+n+'<small>'+d+'/'+t.length+' selesai</small></button>'}).join('');
+ const q=$('#mq').value.trim().toLowerCase();
+ const L=MATERI.filter(m=>q?(m[1]+m[2]+m[3]).toLowerCase().includes(q):m[0]===mlv);
+ $('#mlist').innerHTML=L.map((m,k)=>'<details class="lesson"'+(k===0&&!q?' open':'')+'><summary><span>'+m[1]+'<small>'+m[2]+(q?' · '+LEVELS[m[0]]:'')+'</small></span>'+(DB.done[m[1]]?'<i>✓</i>':'')+'</summary><div class="body">'+m[3]+'<label class="check"><input type="checkbox" data-done="'+esc(m[1])+'" '+(DB.done[m[1]]?'checked':'')+'> Sudah saya kuasai</label></div></details>').join('')||'<p class="note">Tidak ada materi yang cocok.</p>';
+ if(!DB.harakat){}
+ const tot=MATERI.filter(m=>DB.done[m[1]]).length;$('#prog').style.width=(tot/MATERI.length*100)+'%';$('#progt').textContent=tot+' dari '+MATERI.length+' materi dikuasai';
+}
+/* ---------- Latihan ---------- */
+const rnd=a=>a[Math.random()*a.length|0];
+const shuf=a=>{for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+function pool(lv){return all().filter(e=>{const k=S.bina(S.norm(e.r)).k;return lv===0?k==='salim':lv===1?['salim','mahmuz','mudhaaf','mitsal'].includes(k):true})}
+function question(lv,type){
+ for(let t=0;t<60;t++){
+  const e=rnd(pool(lv));let f='I';if(lv>=2){const z=Object.keys(e.z);if(z.length&&Math.random()<.6)f=rnd(z)}
+  let v;try{v=S.build(e.r,f,e.b)}catch(x){continue}
+  const ty=type==='acak'?rnd(lv===0?['dhamir','tashrif','shighah']:['dhamir','tashrif','shighah','bina','wazan','akar']):type;
+  const set=(correct,others)=>{const o=[...new Set(others.filter(x=>x&&x!=='—'&&x!==correct))];if(o.length<2)return null;return shuf([correct,...shuf(o).slice(0,3)])};
+  let q,c,o,isA=false;
+  if(ty==='dhamir'){const k=rnd(lv===0?['madhi','mudhari']:['madhi','mudhari','majzum',lv>1?'tsaqilah':'manshub']),n=Math.random()*14|0,w=v.P[k][n];
+   const same=v.P[k].map((x,j)=>x===w?j:-1).filter(j=>j>=0);c=S.PR[n]+' — '+S.PRID[n];o=set(c,S.PR.map((p,j)=>same.includes(j)?null:p+' — '+S.PRID[j]));q='Dhamir yang tepat untuk '+ar(w);}
+  else if(ty==='tashrif'){const k=rnd(['madhi','mudhari']),n=Math.random()*14|0;c=v.P[k][n];o=set(c,v.P[k]);q='Bentuk '+(k==='madhi'?'madhi':'mudhari\'')+' dari '+ar(v.P.madhi[0])+' untuk '+ar(S.PR[n])+' ('+S.PRID[n]+')';isA=true}
+  else if(ty==='shighah'){const m=[['Fi\'il madhi',v.P.madhi[0]],['Fi\'il mudhari\'',v.P.mudhari[0]],['Fi\'il amr',v.P.amr[0]],['Isim fa\'il',v.fail],['Isim maf\'ul',v.pas&&v.maf]].filter(x=>x[1]);
+   const p=rnd(m);if(m.filter(x=>x[1]===p[1]).length>1)continue;c=p[0];o=set(c,['Fi\'il madhi','Fi\'il mudhari\'','Fi\'il amr','Isim fa\'il','Isim maf\'ul','Masdar']);q='Shighah apakah '+ar(p[1])+' ?'}
+  else if(ty==='bina'){c=v.bina.id.startsWith('Mahmuz')?'Mahmuz':v.bina.id;o=set(c,['Shahih Salim','Mudha\'af','Mahmuz','Mitsal','Ajwaf','Naqish','Lafif Maqrun','Lafif Mafruq'].filter(x=>!(v.root.includes('ء')&&x==='Mahmuz')));q='Bina\' dari '+ar(v.P.madhi[0]+' '+v.P.mudhari[0])}
+  else if(ty==='wazan'){if(f==='I'){c='Bab '+e.b+' ('+S.BAB[e.b].n+')';o=set(c,[1,2,3,4,5,6].map(b=>'Bab '+b+' ('+S.BAB[b].n+')'));q='Termasuk bab berapa '+ar(v.P.madhi[0]+' '+v.P.mudhari[0])}
+   else{c=f+' · '+S.INFO[f].w;o=set(c,['II','III','IV','V','VI','VII','VIII','X'].map(x=>x+' · '+S.INFO[x].w));q='Wazan dari '+ar(v.P.madhi[0])}}
+  else{c=v.root.join(' ');o=set(c,pool(lv).map(x=>sp(x.r)));q='Akar kata dari '+ar(rnd([v.fail,v.P.mudhari[2],v.P.amr[2]]));isA=true}
+  if(o)return{q,c,o,isA,e,f}
+ }
+}
+let Q=null;
+function nextQ(){
+ Q=question(+$('#qlv').value,$('#qtype').value);
+ const arab=s=>/[a-z]/i.test(s)?esc(H(s)):ar(s);
+ $('#quiz').innerHTML=Q?'<p class="q">'+Q.q+'</p><div class="opts">'+Q.o.map((x,k)=>'<button data-ans="'+k+'">'+arab(x)+'</button>').join('')+'</div><div id="fb" aria-live="polite"></div>':'<p class="note">Tidak bisa membuat soal untuk pilihan ini. Coba jenis lain.</p>';
+ stats();
+}
+function home(){const s=DB.score,T=[[0,"Mubtadi'"],[25,'Mutawassith'],[75,'Mutaqaddim'],[200,'Mutakhassis']];
+ let k=T.filter(t=>s.b>=t[0]).length-1;const n=T[k+1],tot=s.b+s.s,done=MATERI.filter(m=>DB.done[m[1]]).length;
+ $('#coin').textContent=$('#poin').textContent=s.b;$('#poin').textContent=s.b+' Poin';$('#tier').textContent='Peringkat '+T[k][1];$('#acc').textContent=tot?'Akurasi '+Math.round(s.b/tot*100)+'%':'Belum ada latihan';
+ $('#tierbar').style.width=(n?(s.b-T[k][0])/(n[0]-T[k][0])*100:100)+'%';$('#tiernext').textContent=n?(n[0]-s.b)+' jawaban benar lagi menuju '+n[1]:'Peringkat tertinggi tercapai';
+ $('#stats').innerHTML=[[done+'/'+MATERI.length,'Materi dikuasai'],[DB.fav.length,'Tashrif disimpan'],[s.best,'Rekor beruntun'],[all().length+KAMUSQ.length,'Entri kamus']].map(x=>'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
+ const d=new Date(),e=KAMUS[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%KAMUS.length],v=S.build(e.r,'I',e.b);
+ $('#wbina').textContent=v.bina.id+' · Bab '+e.b;
+ $('#wotd').innerHTML=ar(v.P.madhi[0]+' — '+v.P.mudhari[0]+' — '+v.P.amr[0])+'<p class="note">'+esc(e.m)+'</p><button class="btn pri" data-open="'+e.r+'|I|'+e.b+'">Buka tashrif lengkap</button>';
+ $('#path').innerHTML=LEVELS.map((name,j)=>{const t=MATERI.filter(m=>m[0]===j),c=t.filter(m=>DB.done[m[1]]).length;return '<button data-level="'+j+'"><i>'+(j+1)+'</i><span>'+name+'<small>'+c+' dari '+t.length+' materi</small><span class="track" style="display:block"><span style="width:'+(c/t.length*100)+'%"></span></span></span><b>›</b></button>'}).join('');
+}
+function stats(){home();const s=DB.score;$('#qs').textContent='Benar '+s.b+' · Salah '+s.s+' · Rekor beruntun '+s.best}
+let streak=0;
+function answer(k){
+ if(!Q||Q.ok)return;Q.ok=true;const good=Q.o[k]===Q.c;
+ DB.score[good?'b':'s']++;streak=good?streak+1:0;DB.score.best=Math.max(DB.score.best,streak);save();
+ $$('#quiz [data-ans]').forEach((b,j)=>{b.disabled=true;if(Q.o[j]===Q.c)b.classList.add('ok');else if(j===k)b.classList.add('no')});
+ $('#fb').innerHTML='<p><b>'+(good?'Benar.':'Belum tepat.')+'</b> Akar '+ar(sp(Q.e.r))+' · '+esc(Q.e.m)+' (arti bentuk dasar)</p><button class="btn pri" id="nx">Soal berikutnya</button> <button class="btn" data-open="'+Q.e.r+'|'+Q.f+'|'+Q.e.b+'">Lihat tashrifnya</button>';
+ $('#nx').onclick=nextQ;stats();
+}
+let card=null;
+function flash(){const e=rnd(all());let v=S.build(e.r,'I',e.b);card={e,v,open:false};showCard()}
+function showCard(){const{e,v,open}=card;$('#card').innerHTML=ar(v.P.madhi[0])+(open?'<span>'+ar(v.P.mudhari[0]+'، '+(e.ms||'')+'، '+v.P.amr[0])+'</span><span>'+esc(e.m)+'</span><small>'+v.bina.id+' · bab '+e.b+'</small>':'<small>Ketuk untuk membuka</small>')}
+/* ---------- Referensi ---------- */
+function renderR(){const g=$('#rlv').value;$('#rlist').innerHTML=REF.filter(r=>g===''||r[0]===g).map(r=>'<article class="book"><span class="ar">'+r[2]+'</span><b>'+r[3]+'</b><small>'+r[4]+'</small><p>'+r[5]+'</p><span class="chip">'+r[0]+' · '+LEVELS[r[1]]+'</span></article>').join('')}
+/* ---------- Umum ---------- */
+function apply(){
+ const r=document.documentElement;if(DB.theme)r.dataset.theme=DB.theme;
+ r.style.setProperty('--ars',DB.size);r.style.setProperty('--arf','"'+DB.font+'"');
+ $('#size').value=DB.size;$('#font').value=DB.font;$('#harakat').checked=DB.harakat;
+}
+function go(v,noHash){$$('main>section').forEach(s=>s.hidden=s.id!==v);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));if(!noHash){try{history.replaceState(null,'','#'+v)}catch(e){}window.scrollTo(0,0)}if(v==='latihan'&&!Q)nextQ();if(v==='beranda')home()}
+/* tabel diberi label agar bisa menjadi kartu di layar kecil */
+function cards(){$$('main .tw:not([data-r])').forEach(w=>{w.dataset.r=1;const h=[...w.querySelectorAll('thead th')].map(x=>x.textContent.trim());if(!h.length)return;w.classList.add('cards');
+ w.querySelectorAll('tbody tr').forEach(tr=>{const c=[...tr.children];c.forEach((td,k)=>{if(k&&h[k])td.dataset.l=h[k];if(k&&(td.textContent.length>34||(k===c.length-1&&(c.length-1)%2)))td.classList.add('wide')})})})}
+function boot(){
+ new MutationObserver(cards).observe($('main'),{childList:true,subtree:true});
+ $('#form').innerHTML=Object.entries(S.INFO).map(([k,v])=>'<option value="'+k+'">'+k+' — '+v.w+' ('+v.n+')</option>').join('');
+ $('#bab').innerHTML=[1,2,3,4,5,6].map(b=>'<option value="'+b+'">Bab '+b+' — '+S.BAB[b].n+'</option>').join('');
+ const ex=[['كتب','I',1],['قول','I',1],['بيع','I',2],['دعو','I',1],['وقي','I',2],['مدد','I',1],['ءخذ','I',1],['غفر','X',2],['صبر','VIII',2],['دحرج','R1',1]];
+ $('#examples').innerHTML=ex.map(([r,f,b])=>'<button data-open="'+r+'|'+f+'|'+b+'">'+ar(S.build(r,f,b).P.madhi[0])+'</button>').join('');
+ $('#tform').onsubmit=e=>{e.preventDefault();cur.r=$('#root').value;const d=all().find(x=>S.norm(x.r).join('')===S.norm(cur.r).join(''));if(d)cur.b=d.b;
+  const n=S.norm(cur.r).length;if(n===4&&!cur.f.startsWith('R'))cur.f='R1';if(n===3&&cur.f.startsWith('R'))cur.f='I';renderT()};
+ $('#form').onchange=e=>{cur.f=e.target.value;cur.r=$('#root').value;if(cur.f.startsWith('R')&&S.norm(cur.r).length!==4)cur.r='دحرج';if(!cur.f.startsWith('R')&&S.norm(cur.r).length===4)cur.r='كتب';renderT()};
+ $('#bab').onchange=e=>{cur.b=+e.target.value;cur.r=$('#root').value;renderT()};
+ $('#keys').innerHTML=[...'ءبتثجحخدذرزسشصضطظعغفقكلمنهوي'].map(c=>'<button type="button" data-key="'+c+'">'+c+'</button>').join('')+'<button type="button" data-key="⌫">⌫</button>';
+ $('#aform').onsubmit=e=>{e.preventDefault();analyze()};
+ ['kq','kbina','kbab'].forEach(i=>$('#'+i).oninput=renderK);$('#mq').oninput=renderM;$('#rlv').onchange=renderR;
+ $('#add').onsubmit=e=>{e.preventDefault();const r=S.norm($('#ar').value).join(''),b=+$('#ab').value;
+  try{S.build(r,'I',b)}catch(x){toast(x.message);return}
+  DB.custom=DB.custom.filter(x=>!(x.r===r&&x.b===b));DB.custom.unshift({r,b,m:$('#am').value||'(tanpa arti)',ms:$('#as').value,z:{},c:1});INDEX=null;save();renderK();e.target.reset();toast('Akar ditambahkan')};
+ $('#qnew').onclick=nextQ;$('#qlv').onchange=nextQ;$('#qtype').onchange=nextQ;
+ $('#qreset').onclick=()=>{DB.score={b:0,s:0,best:0};streak=0;save();stats()};
+ $('#card').onclick=()=>{card.open=!card.open;showCard()};$('#cnext').onclick=flash;
+ $('#notes').value=DB.notes;$('#notes').oninput=e=>{DB.notes=e.target.value;save()};
+ const redraw=()=>{save();apply();renderT();renderK();Q=null;$('#aout').innerHTML='';showCard();home();if(!$('#latihan').hidden)nextQ()};
+ $('#size').oninput=e=>{DB.size=e.target.value;save();apply()};$('#font').onchange=e=>{DB.font=e.target.value;save();apply()};
+ $('#harakat').onchange=e=>{DB.harakat=e.target.checked;redraw()};
+ $('#theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;DB.theme=d?'light':'dark';save();apply()};
+ $('#exp').onclick=()=>{$('#io').value=JSON.stringify(DB);copy($('#io').value)};
+ $('#imp').onclick=()=>{try{const d=JSON.parse($('#io').value);if(!d||!Array.isArray(d.custom)||!Array.isArray(d.fav))throw 0;
+  d.custom=d.custom.filter(x=>{try{S.build(x.r,'I',x.b);x.z={};x.c=1;return true}catch(e){return false}});Object.assign(DB,d);INDEX=null;$('#notes').value=DB.notes||'';redraw();renderM();toast('Data dipulihkan')}catch(e){toast('Teks cadangan tidak valid. Tempel hasil dari tombol Cadangkan.')}};
+ $('#clipx').onclick=()=>$('#clip').hidden=true;
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-open],[data-tab],[data-mlv],[data-ans],[data-del],[data-key],[data-c],[data-level]');if(!t)return;const d=t.dataset;
+  if(d.level){mlv=+d.level;$('#mq').value='';renderM();go('materi')}else if(d.go)go(d.go);else if(d.open){const [r,f,b]=d.open.split('|');cur.tab='ist';openRoot(r,f,+b)}
+  else if(d.tab){cur.tab=d.tab;renderT()}else if(d.mlv){mlv=+d.mlv;$('#mq').value='';renderM()}
+  else if(d.ans)answer(+d.ans);else if(d.del){const [r,b]=d.del.split('|');DB.custom=DB.custom.filter(x=>!(x.r===r&&x.b==b));INDEX=null;save();renderK()}
+  else if(d.key){const i=$('#root');i.value=d.key==='⌫'?i.value.trim().slice(0,-1).trim():(i.value+' '+d.key).trim()}
+  else if(d.c&&d.c!=='—')copy(H(d.c))});
+ document.addEventListener('change',e=>{const n=e.target.dataset.done;if(n){DB.done[n]=e.target.checked;save();const s=e.target.closest('details').querySelector('summary');const i=s.querySelector('i');if(e.target.checked&&!i)s.insertAdjacentHTML('beforeend','<i>✓</i>');if(!e.target.checked&&i)i.remove();
+  const tot=MATERI.filter(m=>DB.done[m[1]]).length;$('#prog').style.width=(tot/MATERI.length*100)+'%';$('#progt').textContent=tot+' dari '+MATERI.length+' materi dikuasai';
+  $$('#mlv button').forEach((b,k)=>{const t=MATERI.filter(m=>m[0]===k);b.querySelector('small').textContent=t.filter(m=>DB.done[m[1]]).length+'/'+t.length+' selesai'})}});
+ $('#nk').textContent=all().length+KAMUSQ.length;
+ apply();renderT();renderK();renderM();renderR();flash();analyze();home();
+ const start=()=>{const h=location.hash.slice(1);go(/^[a-z]+$/.test(h)&&$('main>section#'+h)?h:'beranda',true)};
+ start();addEventListener('hashchange',start);
+}
+boot();
+
+</script>
+</body></html>
